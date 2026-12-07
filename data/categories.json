@@ -1,0 +1,520 @@
+[
+  {
+    "id": "admin",
+    "name": "行政業務",
+    "objectName": "辦公桌電腦",
+    "icon": "💻",
+    "count": 2,
+    "accentColor": "#ffd973",
+    "tagline": "論壇官網與 AI 會議整理工具",
+    "aabb": {
+      "min": [
+        -3.4,
+        0,
+        0.2
+      ],
+      "max": [
+        -0.4,
+        2.4,
+        2.4
+      ]
+    },
+    "hitBoxes": [
+      {
+        "min": [
+          -3.25,
+          0.06,
+          0.3
+        ],
+        "max": [
+          -0.55,
+          2.08,
+          1.8
+        ]
+      },
+      {
+        "min": [
+          -2.38,
+          0.06,
+          1.62
+        ],
+        "max": [
+          -1.62,
+          1.26,
+          2.24
+        ]
+      }
+    ],
+    "labelAnchor": [
+      -1.9,
+      2.45,
+      1.2
+    ],
+    "camera": {
+      "target": [
+        -1.9,
+        1.3,
+        1.2
+      ],
+      "dist": 7,
+      "yaw": 0,
+      "pitch": 0.24,
+      "composition": [
+        0.35,
+        0.52
+      ]
+    },
+    "fallbackHotspot": {
+      "xPct": 36.7,
+      "yPct": 52,
+      "leftPct": 31.5,
+      "topPct": 42.7,
+      "widthPct": 11.5,
+      "heightPct": 19.8
+    }
+  },
+  {
+    "id": "games",
+    "name": "互動教具與遊戲",
+    "objectName": "遊戲展示櫃／桌遊桌",
+    "icon": "🕹️",
+    "count": 11,
+    "accentColor": "#ff8078",
+    "tagline": "課堂互動教具、SEL 簡報與幾何桌遊",
+    "aabb": {
+      "min": [
+        3.6,
+        0,
+        -0.4
+      ],
+      "max": [
+        6.6,
+        3,
+        2.6
+      ]
+    },
+    "hitBoxes": [
+      {
+        "min": [
+          5.15,
+          0.04,
+          -0.16
+        ],
+        "max": [
+          6.3,
+          2.46,
+          0.98
+        ]
+      },
+      {
+        "min": [
+          3.6,
+          0.04,
+          0.68
+        ],
+        "max": [
+          5.1,
+          1.32,
+          2.58
+        ]
+      }
+    ],
+    "labelAnchor": [
+      5.1,
+      3.05,
+      1.1
+    ],
+    "camera": {
+      "target": [
+        5.1,
+        1.4,
+        1.1
+      ],
+      "dist": 7.8,
+      "yaw": 0,
+      "pitch": 0.22,
+      "composition": [
+        0.35,
+        0.52
+      ]
+    },
+    "fallbackHotspot": {
+      "xPct": 58.6,
+      "yPct": 64,
+      "leftPct": 49.9,
+      "topPct": 52.8,
+      "widthPct": 17.6,
+      "heightPct": 25.8
+    }
+  },
+  {
+    "id": "math",
+    "name": "數學與研究工具",
+    "objectName": "黑板／幾何模型區",
+    "icon": "📐",
+    "count": 11,
+    "accentColor": "#8cf0ff",
+    "tagline": "數學動畫、LaTeX 排版與動態幾何探究",
+    "aabb": {
+      "min": [
+        -3.6,
+        0,
+        -6.4
+      ],
+      "max": [
+        1.2,
+        4.4,
+        -4.5
+      ]
+    },
+    "hitBoxes": [
+      {
+        "min": [
+          -3.38,
+          1.92,
+          -6.405
+        ],
+        "max": [
+          0.98,
+          3.96,
+          -6.08
+        ]
+      },
+      {
+        "min": [
+          -3.4,
+          0.04,
+          -6.08
+        ],
+        "max": [
+          1,
+          1.95,
+          -4.8
+        ]
+      }
+    ],
+    "labelAnchor": [
+      -1.2,
+      4.45,
+      -5.4
+    ],
+    "camera": {
+      "target": [
+        -1.2,
+        2.05,
+        -5.5
+      ],
+      "dist": 8.2,
+      "yaw": 0,
+      "pitch": 0.16,
+      "composition": [
+        0.35,
+        0.52
+      ]
+    },
+    "fallbackHotspot": {
+      "xPct": 53.8,
+      "yPct": 35.5,
+      "leftPct": 46.9,
+      "topPct": 23.3,
+      "widthPct": 14.4,
+      "heightPct": 27.6
+    }
+  },
+  {
+    "id": "class",
+    "name": "班級系統",
+    "objectName": "班級公佈欄／書櫃",
+    "icon": "🏫",
+    "count": 8,
+    "accentColor": "#63a682",
+    "tagline": "平興數資官網、圖書系統與獲獎紀錄",
+    "aabb": {
+      "min": [
+        -7.1,
+        0,
+        -5
+      ],
+      "max": [
+        -5.1,
+        4.4,
+        0.4
+      ]
+    },
+    "hitBoxes": [
+      {
+        "min": [
+          -7.04,
+          0.04,
+          -4.82
+        ],
+        "max": [
+          -5.85,
+          4.02,
+          -2.3
+        ]
+      },
+      {
+        "min": [
+          -7.09,
+          1.38,
+          -1.88
+        ],
+        "max": [
+          -6.82,
+          3.52,
+          0.28
+        ]
+      }
+    ],
+    "labelAnchor": [
+      -6.1,
+      4.45,
+      -2.3
+    ],
+    "camera": {
+      "target": [
+        -6.1,
+        2,
+        -2.3
+      ],
+      "dist": 8.8,
+      "yaw": 1.5708,
+      "pitch": 0.16,
+      "composition": [
+        0.35,
+        0.52
+      ]
+    },
+    "fallbackHotspot": {
+      "xPct": 34.6,
+      "yPct": 34.4,
+      "leftPct": 26.5,
+      "topPct": 21.9,
+      "widthPct": 15.2,
+      "heightPct": 24.4
+    }
+  },
+  {
+    "id": "ai",
+    "name": "AI 教學與備課",
+    "objectName": "備課工作站／麥克風",
+    "icon": "🤖",
+    "count": 5,
+    "accentColor": "#c49eff",
+    "tagline": "AI 備課工作坊、素養雷達與智慧小車",
+    "aabb": {
+      "min": [
+        0.4,
+        0,
+        3
+      ],
+      "max": [
+        3.2,
+        2.6,
+        5.4
+      ]
+    },
+    "hitBoxes": [
+      {
+        "min": [
+          0.62,
+          0.04,
+          3.46
+        ],
+        "max": [
+          2.98,
+          1.88,
+          4.94
+        ]
+      }
+    ],
+    "labelAnchor": [
+      1.8,
+      2.65,
+      4.2
+    ],
+    "camera": {
+      "target": [
+        1.8,
+        1.35,
+        4.2
+      ],
+      "dist": 6.8,
+      "yaw": 0,
+      "pitch": 0.24,
+      "composition": [
+        0.35,
+        0.52
+      ]
+    },
+    "fallbackHotspot": {
+      "xPct": 38.7,
+      "yPct": 68.1,
+      "leftPct": 32.1,
+      "topPct": 57.2,
+      "widthPct": 13.1,
+      "heightPct": 24.2
+    }
+  },
+  {
+    "id": "automation",
+    "name": "自動化與開發工具",
+    "objectName": "工具架／伺服器主機",
+    "icon": "⚙️",
+    "count": 4,
+    "accentColor": "#3aa3bf",
+    "tagline": "LINE Webhook、語音合成與自動化管線",
+    "aabb": {
+      "min": [
+        2.6,
+        0,
+        -6.4
+      ],
+      "max": [
+        6.4,
+        4.2,
+        -4.3
+      ]
+    },
+    "hitBoxes": [
+      {
+        "min": [
+          2.78,
+          0.04,
+          -6
+        ],
+        "max": [
+          4.12,
+          3.22,
+          -4.64
+        ]
+      },
+      {
+        "min": [
+          4.5,
+          1.74,
+          -6.395
+        ],
+        "max": [
+          6.2,
+          3.56,
+          -6.16
+        ]
+      },
+      {
+        "min": [
+          4.64,
+          0.04,
+          -5.8
+        ],
+        "max": [
+          6.06,
+          1.68,
+          -4.64
+        ]
+      }
+    ],
+    "labelAnchor": [
+      4.5,
+      4.25,
+      -5.3
+    ],
+    "camera": {
+      "target": [
+        4.5,
+        1.85,
+        -5.4
+      ],
+      "dist": 7.4,
+      "yaw": 0,
+      "pitch": 0.2,
+      "composition": [
+        0.35,
+        0.52
+      ]
+    },
+    "fallbackHotspot": {
+      "xPct": 70.2,
+      "yPct": 43.6,
+      "leftPct": 62.8,
+      "topPct": 32.6,
+      "widthPct": 15.3,
+      "heightPct": 26.7
+    }
+  },
+  {
+    "id": "hardware",
+    "name": "硬體與 3D 設計",
+    "objectName": "3D 列印機／創客角",
+    "icon": "🛠️",
+    "count": 1,
+    "accentColor": "#de9128",
+    "tagline": "Fusion 360 Voronoi 外掛與創客製造",
+    "aabb": {
+      "min": [
+        -6,
+        0,
+        3.2
+      ],
+      "max": [
+        -3.6,
+        2.9,
+        5.6
+      ]
+    },
+    "hitBoxes": [
+      {
+        "min": [
+          -5.9,
+          0.04,
+          3.62
+        ],
+        "max": [
+          -3.7,
+          1.28,
+          5.18
+        ]
+      },
+      {
+        "min": [
+          -5.78,
+          1,
+          3.8
+        ],
+        "max": [
+          -4.4,
+          2.74,
+          4.86
+        ]
+      }
+    ],
+    "labelAnchor": [
+      -4.8,
+      2.95,
+      4.4
+    ],
+    "camera": {
+      "target": [
+        -4.8,
+        1.4,
+        4.4
+      ],
+      "dist": 7,
+      "yaw": 0,
+      "pitch": 0.22,
+      "composition": [
+        0.35,
+        0.52
+      ]
+    },
+    "fallbackHotspot": {
+      "xPct": 19.8,
+      "yPct": 51.7,
+      "leftPct": 14.8,
+      "topPct": 41.3,
+      "widthPct": 10.8,
+      "heightPct": 23.8
+    }
+  }
+]

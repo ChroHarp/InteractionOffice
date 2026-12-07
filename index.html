@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InteractionOffice｜HD-2D 沉浸式互動辦公室</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <!-- Bottom layer: WebGL 2 HD-2D scene OR Graceful Fallback static image + hotspots -->
+  <main class="stage-root" aria-label="HD-2D 互動辦公室主場景">
+    <canvas id="office-canvas" width="1280" height="720"></canvas>
+
+    <div id="fallback-stage" class="fallback-stage" hidden>
+      <img
+        src="./assets/office-fallback.png"
+        alt="HD-2D 互動辦公室微縮全景底圖"
+        class="fallback-image"
+        width="1280"
+        height="720"
+      />
+      <div id="fallback-hotspots" class="fallback-hotspots" aria-label="辦公室互動物件熱點"></div>
+    </div>
+  </main>
+
+  <!-- Top layer: Hybrid DOM Overlay -->
+  <div class="ui-overlay">
+    <!-- Projected 2D hover label -->
+    <div id="hover-label" class="hover-label pixel-panel" hidden role="status">
+      <div class="hover-label-title">
+        <span id="hover-label-name"></span>
+        <span id="hover-label-count"></span>
+      </div>
+      <div id="hover-label-sub" class="hover-label-sub"></div>
+    </div>
+
+    <!-- Right-side Category Drawer -->
+    <aside id="category-drawer" class="category-drawer pixel-panel" aria-labelledby="drawer-title" hidden>
+      <div class="drawer-header">
+        <div class="drawer-top-row">
+          <div>
+            <h2 id="drawer-title" class="drawer-title"></h2>
+            <p id="drawer-meta" class="drawer-meta"></p>
+          </div>
+          <button id="drawer-close-btn" type="button" class="pixel-btn" aria-label="關閉分類並返回全景">
+            ✕ 返回全景
+          </button>
+        </div>
+        <div class="drawer-search-wrap">
+          <input
+            id="project-search"
+            class="drawer-search"
+            type="search"
+            placeholder="搜尋專案名稱、簡介或部署標籤…"
+            aria-label="搜尋此分類下的專案"
+          />
+        </div>
+      </div>
+      <div id="drawer-list" class="drawer-list"></div>
+    </aside>
+
+    <!-- Collapsible Bottom Quick-Nav Dock -->
+    <div class="quick-dock-wrap">
+      <button
+        id="dock-toggle-btn"
+        type="button"
+        class="pixel-btn dock-toggle-btn"
+        aria-expanded="true"
+        aria-controls="quick-dock"
+      >
+        ▾ 收合快速導覽列 (7 大分類)
+      </button>
+      <nav id="quick-dock" class="quick-dock pixel-panel" aria-label="7 大分類快速導覽列"></nav>
+    </div>
+  </div>
+
+  <!-- Native Modal Dialog for Project Detail Page -->
+  <dialog id="project-dialog" class="project-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="dialog-title" class="dialog-title"></h1>
+        <div id="dialog-submeta" class="dialog-submeta"></div>
+      </div>
+      <form method="dialog">
+        <button type="submit" class="pixel-btn" aria-label="關閉專案詳情視窗" autofocus>✕ 關閉</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <section class="dialog-section">
+        <h2>專案簡介</h2>
+        <p id="dialog-description"></p>
+      </section>
+      <section class="dialog-section">
+        <h2>使用方式</h2>
+        <p id="dialog-usage"></p>
+      </section>
+      <div id="dialog-local-notice" class="local-notice" hidden>
+        📦 本專案為本地端／研究專用工具，目前未部署公開線上網頁；可依上方使用方式於本機執行或參考專案程式碼。
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <div id="dialog-links" class="dialog-links"></div>
+      <form method="dialog">
+        <button type="submit" class="pixel-btn">返回清單 (ESC)</button>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="loading-banner" class="loading-banner" role="status" aria-live="polite">
+    <div class="loader-stage">
+      <div class="loader-rings" aria-hidden="true">
+        <span class="loader-ripple"></span>
+        <span class="loader-ripple"></span>
+        <span class="loader-ripple"></span>
+        <span class="loader-core"></span>
+        <span class="loader-particle" style="--angle: 0deg; --dist: 52px; --delay: 0s; --col: var(--accent-amber);"></span>
+        <span class="loader-particle" style="--angle: 45deg; --dist: 64px; --delay: -0.45s; --col: var(--accent-cyan);"></span>
+        <span class="loader-particle" style="--angle: 90deg; --dist: 48px; --delay: -0.9s; --col: var(--accent-amber);"></span>
+        <span class="loader-particle" style="--angle: 135deg; --dist: 60px; --delay: -1.35s; --col: var(--accent-violet);"></span>
+        <span class="loader-particle" style="--angle: 180deg; --dist: 54px; --delay: -1.8s; --col: var(--accent-cyan);"></span>
+        <span class="loader-particle" style="--angle: 225deg; --dist: 66px; --delay: -2.25s; --col: var(--accent-amber);"></span>
+        <span class="loader-particle" style="--angle: 270deg; --dist: 50px; --delay: -2.7s; --col: var(--accent-cyan);"></span>
+        <span class="loader-particle" style="--angle: 315deg; --dist: 58px; --delay: -3.15s; --col: var(--accent-violet);"></span>
+      </div>
+      <div class="loader-copy">
+        <strong class="loader-title">InteractionOffice</strong>
+        <span class="loader-sub">正在展開微縮工作室…</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ink Studio toolkit + WebGL 2 renderer -->
+  <script src="./vendor/ink-studio/ink-studio.bake.js"></script>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "interaction-office",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HD-2D 沉浸式互動辦公室（InteractionOffice）— 42 項公開教學、研究與行政工具展示入口",
+  "scripts": {
+    "sync:vendor": "node scripts/sync-vendor.js",
+    "bake": "node scripts/bake-office.js",
+    "bake:hd": "node scripts/bake-hd-objects.js",
+    "dev": "node scripts/dev-server.js"
+  },
+  "dependencies": {
+    "@shapeshift-labs/ink-studio": "https://github.com/siliconjungle/shapeshift-labs-ink-studio/archive/refs/heads/main.tar.gz"
+  }
+}

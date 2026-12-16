@@ -3,75 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InteractionOffice｜HD-2D 沉浸式互動辦公室</title>
+  <title>InteractionOffice｜奇幻遺跡環廊 HD-2D 導覽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="./styles/main.css" />
 </head>
 <body>
-  <!-- Bottom layer: WebGL 2 HD-2D scene OR Graceful Fallback static image + hotspots -->
-  <main class="stage-root" aria-label="HD-2D 互動辦公室主場景">
-    <canvas id="office-canvas" width="1280" height="720"></canvas>
+  <!-- Fixed Dual-Layer HD-2D Stage -->
+  <div id="stage-root" class="stage-root" aria-label="奇幻遺跡環廊 HD-2D 互動導覽舞台">
+    <canvas id="pixel-stage" width="480" height="270"></canvas>
+    <canvas id="post-stage" width="1280" height="720"></canvas>
+    <div id="stage-shade" class="stage-shade" aria-hidden="true"></div>
+  </div>
 
-    <div id="fallback-stage" class="fallback-stage" hidden>
-      <img
-        src="./assets/office-fallback.png"
-        alt="HD-2D 互動辦公室微縮全景底圖"
-        class="fallback-image"
-        width="1280"
-        height="720"
-      />
-      <div id="fallback-hotspots" class="fallback-hotspots" aria-label="辦公室互動物件熱點"></div>
-    </div>
+  <!-- Vertical Scroll Track driving horizontal side-scrolling -->
+  <div id="scroll-track" class="scroll-track" aria-hidden="true"></div>
+
+  <!-- Minimal Top HUD -->
+  <header class="top-hud">
+    <button id="brand-home-btn" type="button" class="brand-btn" aria-label="返回奇幻遺跡星火石門入口">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>INTERACTION OFFICE</span>
+    </button>
+    <span id="nav-hint" class="nav-hint">滾輪 / ← → 環狀漫步・0–7 瞬移</span>
+  </header>
+
+  <!-- Auto-Appearing Stop Cards Overlay -->
+  <main id="stop-overlay" class="stop-overlay" aria-live="polite">
+    <section id="stop-panel" class="stop-panel" hidden></section>
   </main>
 
-  <!-- Top layer: Hybrid DOM Overlay -->
-  <div class="ui-overlay">
-    <!-- Projected 2D hover label -->
-    <div id="hover-label" class="hover-label pixel-panel" hidden role="status">
-      <div class="hover-label-title">
-        <span id="hover-label-name"></span>
-        <span id="hover-label-count"></span>
-      </div>
-      <div id="hover-label-sub" class="hover-label-sub"></div>
-    </div>
-
-    <!-- Right-side Category Drawer -->
-    <aside id="category-drawer" class="category-drawer pixel-panel" aria-labelledby="drawer-title" hidden>
-      <div class="drawer-header">
-        <div class="drawer-top-row">
-          <div>
-            <h2 id="drawer-title" class="drawer-title"></h2>
-            <p id="drawer-meta" class="drawer-meta"></p>
-          </div>
-          <button id="drawer-close-btn" type="button" class="pixel-btn" aria-label="關閉分類並返回全景">
-            ✕ 返回全景
-          </button>
+  <!-- Editorial List View (toggled from quick-dock) -->
+  <section id="list-view" class="list-view" hidden aria-label="全區專案列表檢視">
+    <div class="list-view-inner">
+      <header class="list-view-header">
+        <div>
+          <p class="list-eyebrow">ARCANE RUINS RING · FULL CATALOG</p>
+          <h1 class="list-title">奇幻遺跡環廊・全區藏品目錄</h1>
+          <p class="list-sub">收錄 7 大主題遺跡區、共 42 項公開教學、研究與行政工具。</p>
         </div>
-        <div class="drawer-search-wrap">
+        <div class="list-controls">
           <input
-            id="project-search"
-            class="drawer-search"
+            id="list-search"
+            class="list-search"
             type="search"
             placeholder="搜尋專案名稱、簡介或部署標籤…"
-            aria-label="搜尋此分類下的專案"
+            aria-label="搜尋全館專案"
           />
+          <button id="list-back-stage-btn" type="button" class="pixel-btn is-primary">
+            ✦ 返回舞台檢視
+          </button>
         </div>
-      </div>
-      <div id="drawer-list" class="drawer-list"></div>
-    </aside>
-
-    <!-- Collapsible Bottom Quick-Nav Dock -->
-    <div class="quick-dock-wrap">
-      <button
-        id="dock-toggle-btn"
-        type="button"
-        class="pixel-btn dock-toggle-btn"
-        aria-expanded="true"
-        aria-controls="quick-dock"
-      >
-        ▾ 收合快速導覽列 (7 大分類)
-      </button>
-      <nav id="quick-dock" class="quick-dock pixel-panel" aria-label="7 大分類快速導覽列"></nav>
+      </header>
+      <div id="list-groups" class="list-groups"></div>
     </div>
+  </section>
+
+  <!-- Collapsible Bottom Quick-Nav Dock -->
+  <div class="quick-dock-wrap">
+    <button
+      id="dock-toggle-btn"
+      type="button"
+      class="pixel-btn dock-toggle-btn"
+      aria-expanded="true"
+      aria-controls="quick-dock"
+    >
+      ▾ 收合導覽列
+    </button>
+    <nav id="quick-dock" class="quick-dock pixel-panel" aria-label="7 大分類快速瞬移導覽列"></nav>
   </div>
 
   <!-- Native Modal Dialog for Project Detail Page -->
@@ -106,31 +109,6 @@
     </div>
   </dialog>
 
-  <div id="loading-banner" class="loading-banner" role="status" aria-live="polite">
-    <div class="loader-stage">
-      <div class="loader-rings" aria-hidden="true">
-        <span class="loader-ripple"></span>
-        <span class="loader-ripple"></span>
-        <span class="loader-ripple"></span>
-        <span class="loader-core"></span>
-        <span class="loader-particle" style="--angle: 0deg; --dist: 52px; --delay: 0s; --col: var(--accent-amber);"></span>
-        <span class="loader-particle" style="--angle: 45deg; --dist: 64px; --delay: -0.45s; --col: var(--accent-cyan);"></span>
-        <span class="loader-particle" style="--angle: 90deg; --dist: 48px; --delay: -0.9s; --col: var(--accent-amber);"></span>
-        <span class="loader-particle" style="--angle: 135deg; --dist: 60px; --delay: -1.35s; --col: var(--accent-violet);"></span>
-        <span class="loader-particle" style="--angle: 180deg; --dist: 54px; --delay: -1.8s; --col: var(--accent-cyan);"></span>
-        <span class="loader-particle" style="--angle: 225deg; --dist: 66px; --delay: -2.25s; --col: var(--accent-amber);"></span>
-        <span class="loader-particle" style="--angle: 270deg; --dist: 50px; --delay: -2.7s; --col: var(--accent-cyan);"></span>
-        <span class="loader-particle" style="--angle: 315deg; --dist: 58px; --delay: -3.15s; --col: var(--accent-violet);"></span>
-      </div>
-      <div class="loader-copy">
-        <strong class="loader-title">InteractionOffice</strong>
-        <span class="loader-sub">正在展開微縮工作室…</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Ink Studio toolkit + WebGL 2 renderer -->
-  <script src="./vendor/ink-studio/ink-studio.bake.js"></script>
   <script type="module" src="./src/app.js"></script>
 </body>
 </html>

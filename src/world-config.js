@@ -19,7 +19,7 @@ export const STOPS = [
       { dx: -128, dy: 148, radius: 42, color: '#ffbe66', flickerSpeed: 2.4, flickerAmp: 0.09 },
       { dx: 128, dy: 102, radius: 54, color: '#ffc86b', flickerSpeed: 2.1, flickerAmp: 0.08 },
       { dx: 204, dy: 128, radius: 48, color: '#ffc86b', flickerSpeed: 2.6, flickerAmp: 0.08 },
-      { dx: 138, dy: 204, radius: 64, color: '#ff7e36', flickerSpeed: 3.4, flickerAmp: 0.14 }
+      { dx: 138, dy: 188, radius: 64, color: '#ff8a3d', flickerSpeed: 4.2, flickerAmp: 0.16 }
     ]
   },
   {
@@ -56,8 +56,7 @@ export const STOPS = [
     lights: [
       { dx: -125, dy: 148, radius: 42, color: '#ffbe66', flickerSpeed: 2.2, flickerAmp: 0.08 },
       { dx: 34, dy: 120, radius: 48, color: '#ffc86e', flickerSpeed: 2.4, flickerAmp: 0.08 },
-      { dx: 114, dy: 96, radius: 66, color: '#ffd076', flickerSpeed: 2.1, flickerAmp: 0.1 },
-      { dx: 202, dy: 120, radius: 48, color: '#ffc86e', flickerSpeed: 2.5, flickerAmp: 0.08 }
+      { dx: 114, dy: 96, radius: 66, color: '#ffd076', flickerSpeed: 2.1, flickerAmp: 0.1 }
     ]
   },
   {

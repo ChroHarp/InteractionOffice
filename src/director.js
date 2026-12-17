@@ -6,7 +6,7 @@ import {
   ringDist
 } from './world-config.js';
 
-export const LAP_SCROLL_PX = 9600;
+export const LAP_SCROLL_PX = 12000;
 
 function easeOutCubic(t) {
   return 1 - Math.pow(1 - t, 3);
@@ -222,7 +222,7 @@ export class Director {
       if (this.keysDown.has('ArrowLeft') || this.keysDown.has('KeyA')) dir -= 1;
 
       if (dir !== 0) {
-        const speedVirtualPx = 260;
+        const speedVirtualPx = 208;
         const stepX = dir * speedVirtualPx * safeDt;
         this.targetScrollCamX += stepX;
         const nextY = this.lastScrollY + stepX * (LAP_SCROLL_PX / RING_LEN);
@@ -244,7 +244,7 @@ export class Director {
       this.cameraX += (this.warpTargetX - this.cameraX) * Math.min(1, safeDt * 14);
 
       const diff = this.charEnterTargetX - this.charX;
-      const enterSpeed = 245;
+      const enterSpeed = 196;
       if (Math.abs(diff) <= enterSpeed * safeDt + 1.5) {
         this.charX = this.charEnterTargetX;
         this.charFacing = 1;
@@ -260,12 +260,12 @@ export class Director {
       }
     } else {
       const prevCam = this.cameraX;
-      this.cameraX += (this.targetScrollCamX - this.cameraX) * Math.min(1, safeDt * 11);
+      this.cameraX += (this.targetScrollCamX - this.cameraX) * Math.min(1, safeDt * 9);
       const camDelta = this.cameraX - prevCam;
 
       const desiredCharX = this._getDesiredCharX(this.cameraX);
       const prevChar = this.charX;
-      this.charX += (desiredCharX - this.charX) * Math.min(1, safeDt * 13);
+      this.charX += (desiredCharX - this.charX) * Math.min(1, safeDt * 10.5);
       const charDelta = this.charX - prevChar;
 
       const motion = Math.abs(camDelta) > Math.abs(charDelta) ? camDelta : charDelta;
@@ -274,7 +274,7 @@ export class Director {
         if (Math.abs(motion) > 0.05) {
           this.charFacing = motion >= 0 ? 1 : -1;
         }
-        this.walkDist += Math.abs(charDelta) + Math.abs(camDelta) * 0.25;
+        this.walkDist += Math.abs(charDelta);
       } else {
         this.isWalking = false;
         if (ringDist(this.cameraX, this._findNearestStop(this.cameraX).x) < 110) {

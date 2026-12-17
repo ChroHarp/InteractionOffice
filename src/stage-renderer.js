@@ -24,6 +24,7 @@ export class StageRenderer {
     this.dpr = 1;
 
     this.sceneImages = new Map();
+    this.extraImages = new Map();
     this.corridorImg = null;
     this.heroBridgeImg = null;
     this.heroSheet = null;
@@ -89,6 +90,19 @@ export class StageRenderer {
       img.src = stop.scene;
       img.onload = () => {
         this.sceneImages.set(stop.id, img);
+      };
+    }
+
+    const extras = [
+      ['class-banner-sheet', './assets/ruins/class-banner-sheet.png'],
+      ['hero-fire-sheet', './assets/ruins/hero-fire-sheet.png']
+    ];
+    for (const [key, src] of extras) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.src = src;
+      img.onload = () => {
+        this.extraImages.set(key, img);
       };
     }
   }
@@ -205,48 +219,18 @@ export class StageRenderer {
 
     // 3.5 Restrained per-scene pixel micro-effects (embers, fireflies, chess, monolith runes, banners, potions, conduits, forge)
     if (this.sceneFx) {
-      this.sceneFx.drawPixelEffects(pCtx, visibleStops, this.sceneImages, timeSec);
+      this.sceneFx.drawPixelEffects(pCtx, visibleStops, this.sceneImages, timeSec, this.extraImages);
     }
 
-    // 4. Large Detailed Ruins Explorer Protagonist (5 frames: 0=grounded idle, 1..4=walk)
+    // 4. Compute protagonist screen position & walk frame (drawn on top layer above scenery glows)
     const charDelta = ringDelta(director.cameraX, director.charX);
     const charScreenX = Math.round(halfW + charDelta);
     const charFootY = GROUND_Y;
+    const frameIdx = (this.heroSheet && director.isWalking)
+      ? 1 + (Math.floor(director.walkDist / 12) % 4)
+      : 0;
 
-    // Grounded multi-tone contact shadow directly beneath boot soles
-    pCtx.fillStyle = 'rgba(5, 7, 14, 0.28)';
-    pCtx.fillRect(charScreenX - 15, charFootY - 2, 30, 4);
-    pCtx.fillStyle = 'rgba(5, 7, 14, 0.58)';
-    pCtx.fillRect(charScreenX - 11, charFootY - 1, 22, 2);
-
-    if (this.heroSheet) {
-      const frameCount = 5;
-      const cellW = Math.floor(this.heroSheet.width / frameCount);
-      const cellH = this.heroSheet.height;
-      const frameIdx = director.isWalking
-        ? 1 + (Math.floor(director.walkDist / 10) % 4)
-        : 0;
-
-      pCtx.save();
-      pCtx.translate(charScreenX, charFootY - cellH + 2);
-      if (director.charFacing < 0) {
-        pCtx.scale(-1, 1);
-      }
-      pCtx.drawImage(
-        this.heroSheet,
-        frameIdx * cellW,
-        0,
-        cellW,
-        cellH,
-        -Math.round(cellW * 0.5),
-        0,
-        cellW,
-        cellH
-      );
-      pCtx.restore();
-    }
-
-    // === TOP LAYER: High-DPI Lighting, Localized Motes & Scene Beams ===
+    // === TOP LAYER: Scenery Lighting -> Protagonist -> Handheld Lantern -> Vignette ===
     const scaleX = this.viewW / this.virtualW;
     const scaleY = this.viewH / this.virtualH;
 
@@ -259,7 +243,7 @@ export class StageRenderer {
     gCtx.fillStyle = `rgba(${tint[0]}, ${tint[1]}, ${tint[2]}, ${tint[3].toFixed(3)})`;
     gCtx.fillRect(0, 0, this.viewW, this.viewH);
 
-    // Additive Bloom, Dynamic Point Lights & Localized Light-Source Motes
+    // Additive Bloom & Localized Light-Source Motes for Scenery (behind protagonist)
     gCtx.globalCompositeOperation = 'lighter';
 
     // Phase-locked corridor lanterns + motes
@@ -306,25 +290,64 @@ export class StageRenderer {
       }
     }
 
-    // Protagonist handheld brass lantern bloom + motes
-    const lanternVx = charScreenX + (director.charFacing >= 0 ? 15 : -15);
-    const lanternVy = charFootY - 26;
-    const lanternSx = lanternVx * scaleX;
-    const lanternSy = lanternVy * scaleY;
-    const lanternRad = 66 * scaleX;
-    const lanternFlicker = 1 + Math.sin(timeSec * 4.8) * 0.08;
-    this._drawRadialLight(gCtx, lanternSx, lanternSy, lanternRad, '#ffd578', 1.12 * lanternFlicker);
-    this._drawLightMotes(gCtx, lanternSx, lanternSy, lanternRad * 0.75, '#ffe29c', 99, timeSec, 3);
-
     gCtx.restore();
 
-    // Per-scene post lighting (oak firefly halos, observatory moonlight beam, AI flask glows)
+    // Per-scene post lighting (oak firefly halos, observatory moonlight beam, AI flask/rune glows) — behind protagonist
     if (this.sceneFx) {
       gCtx.save();
       gCtx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       this.sceneFx.drawPostEffects(gCtx, visibleStops, scaleX, scaleY, timeSec);
       gCtx.restore();
     }
+
+    // Large Detailed Ruins Explorer Protagonist (rendered IN FRONT of all scenery lights & post-glows)
+    gCtx.save();
+    gCtx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    gCtx.globalCompositeOperation = 'source-over';
+    gCtx.imageSmoothingEnabled = false;
+
+    // Grounded multi-tone contact shadow directly beneath boot soles
+    gCtx.fillStyle = 'rgba(5, 7, 14, 0.28)';
+    gCtx.fillRect((charScreenX - 15) * scaleX, (charFootY - 2) * scaleY, 30 * scaleX, 4 * scaleY);
+    gCtx.fillStyle = 'rgba(5, 7, 14, 0.58)';
+    gCtx.fillRect((charScreenX - 11) * scaleX, (charFootY - 1) * scaleY, 22 * scaleX, 2 * scaleY);
+
+    if (this.heroSheet) {
+      const frameCount = 5;
+      const cellW = Math.floor(this.heroSheet.width / frameCount);
+      const cellH = this.heroSheet.height;
+
+      gCtx.save();
+      gCtx.translate(Math.round(charScreenX * scaleX), Math.round((charFootY - cellH + 2) * scaleY));
+      if (director.charFacing < 0) {
+        gCtx.scale(-1, 1);
+      }
+      gCtx.drawImage(
+        this.heroSheet,
+        frameIdx * cellW,
+        0,
+        cellW,
+        cellH,
+        -Math.round(cellW * 0.5 * scaleX),
+        0,
+        Math.round(cellW * scaleX),
+        Math.round(cellH * scaleY)
+      );
+      gCtx.restore();
+    }
+
+    // Protagonist handheld brass lantern bloom + motes (synced with walk bob, in foreground)
+    gCtx.globalCompositeOperation = 'lighter';
+    const lanternBobY = (frameIdx === 1 || frameIdx === 3) ? 1 : ((frameIdx === 2 || frameIdx === 4) ? -1 : 0);
+    const lanternVx = charScreenX + (director.charFacing >= 0 ? 15 : -15);
+    const lanternVy = charFootY - 26 + lanternBobY;
+    const lanternSx = lanternVx * scaleX;
+    const lanternSy = lanternVy * scaleY;
+    const lanternRad = 66 * scaleX;
+    const lanternFlicker = 1 + Math.sin(timeSec * 4.8) * 0.08;
+    this._drawRadialLight(gCtx, lanternSx, lanternSy, lanternRad, '#ffd578', 1.12 * lanternFlicker);
+    this._drawLightMotes(gCtx, lanternSx, lanternSy, lanternRad * 0.75, '#ffe29c', 99, timeSec, 3);
+    gCtx.restore();
 
     // Subtle cinematic edge vignette
     gCtx.save();

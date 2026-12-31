@@ -9,7 +9,10 @@
     "summary": "2026 台灣學生傑出研究發表論壇（TSRS）對外活動展示網站",
     "description": "「2026 台灣學生傑出研究發表論壇（TSRS）」的活動官方網站原型，完整呈現論壇介紹、活動時程、宣傳影片與研究發表資訊，為全國中學生科學專題交流活動打造清楚直覺的對外窗口。",
     "usage": "直接開啟 Vercel 線上主頁即可瀏覽論壇活動資訊、議程與宣傳內容。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://tsrs-prototype.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/TSRS-prototype",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81d28610c84ce7310609"
@@ -24,7 +27,10 @@
     "summary": "AI 會議紀錄整理網頁工具（含 V2 API 使用上限防護版）",
     "description": "以 AI 輔助整理會議內容與產出結構化紀錄的線上「會議記錄助手」，另開發有 V2 版本加入使用上限防護機制，避免 API 呼叫量暴衝造成額外費用，適合學校會議與社群共備快速彙整重點。",
     "usage": "直接開啟 Vercel 主頁（或 V2 限額防護版 https://meeting-assist-v2.vercel.app），上傳或貼上會議音檔／逐字稿即可自動生成重點摘要與會議紀錄。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://meeting-assist.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/Meeting-Assist",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d817683cdf7f97930c303"
@@ -39,7 +45,9 @@
     "summary": "提供雙頁 PDF 與 HTML 版面總覽的師生溝通卡牌背面校對預覽站",
     "description": "專為師生溝通與班級經營卡牌製作打造的線上「卡片背面預覽與校對站」，整合雙頁 PDF 預覽、四大主題卡牌目錄（師生溝通、情緒管理、班級經營、親師合作）及合併 HTML 版面總覽，方便印前審稿確認。",
     "usage": "開啟 Netlify 線上主頁，點選「卡片背面 PDF 預覽」、「卡牌目錄」或「合併版面總覽」即可逐張檢視與校對。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://card-back-review.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d8143a64be305667ec313"
@@ -54,7 +62,9 @@
     "summary": "結合 SEL 團隊協作與 ESP32 智慧探險車的星際救援營隊簡報網頁",
     "description": "結合「SEL 社會情緒學習 × ESP32 智慧探險車」的異星物資救援營隊互動網頁簡報，透過團隊遙控小車穿越危機地形的任務情境，引導學生練習有效溝通、角色分工與問題解決。",
     "usage": "開啟 Netlify 線上主頁即可於營隊現場投影簡報，搭配學生手冊進行隊伍分工與闖關引導。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://frolicking-mooncake-590d46.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d8185a240d02e861cf598"
@@ -69,7 +79,11 @@
     "summary": "支援 QR Code 分享與情境角色互動的 Next.js + Firebase NPC 對話平台",
     "description": "以 Next.js 與 Firebase 打造的課堂情境 NPC 對話機器人平台，支援產生 QR Code 供學生快速掃碼進入角色互動，並具備圖片縮放檢視與對話資料匯出（ZIP）功能，適合融入情境式教學與探究活動。",
     "usage": "直接開啟 Vercel 線上主頁即可設定或體驗 NPC 對話情境，並產生 QR Code 分享給學生使用；開發端搭配 Firebase（npc-chatbot-81748）儲存對話紀錄與設定。",
-    "deployTags": ["Vercel", "Firebase", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "Firebase",
+      "GitHub"
+    ],
     "liveUrl": "https://npc-chatbot.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/npc-chatbot",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d813e8db9e3e163680f32"
@@ -84,7 +98,9 @@
     "summary": "觀察正三角形貼合與五元組邊長遞迴演化的幾何互動實驗室",
     "description": "正三角形堆疊與五邊形邊長遞迴規律的互動探索實驗室（明亮版），可直接點擊外框高亮邊貼上正三角形，觀察 60°／120° 角度抵消與五元組邊長演化。（附 Notion 研究紀錄專頁「堆疊方塊｜研究紀錄與歷程」）",
     "usage": "開啟 Netlify 線上主頁，將滑鼠移至外框藍色／橘色高亮邊預覽並點擊貼上正三角形；支援滾輪縮放、拖曳畫布、上一步復原及五邊形法則模式切換。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://resplendent-dieffenbachia-a087ca.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d815abd93e95033c1f237"
@@ -99,7 +115,10 @@
     "summary": "收錄歷年平興資優密室逃脫謎題的數位搜尋資料庫",
     "description": "整理自 106 至 113 學年度平興國中資優班歷年密室逃脫活動的數位謎題庫網站，支援依題型（語文、密碼、推理等）與年份快速搜尋篩選。",
     "usage": "開啟 Vercel 線上主頁，依題型或年份搜尋檢視歷年密室逃脫題目；完整課程設計與教材可參考 Notion「自製教材｜密室逃脫課程設計」專頁。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://escape-puzzle-libray.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/Escape-Puzzle-Libray",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d818a9938c58c62eef8b0"
@@ -114,7 +133,9 @@
     "summary": "課堂演示命題邏輯推論與集合包含關係的動態展示儀",
     "description": "用於課堂演示邏輯推論、命題關係與集合範圍（文氏圖／子集合包含關係）的動態互動展示網頁，將抽象的條件敘述轉化為即時可視的視覺圖示。",
     "usage": "開啟 Netlify 線上主頁，點擊「開啟互動式展示」即可在課堂投影操作各類集合與邏輯推論情境。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://logic-sets-visualizer-20260904.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81f08d22d6ddeb3c570a"
@@ -129,7 +150,9 @@
     "summary": "結合 SEL 情緒覺察與影子雕塑的「光影魔術師」互動簡報",
     "description": "結合 SEL 社會情緒學習與光影投影原理的「光影魔術師」互動簡報網站，帶領學生透過影子雕塑與視角轉換覺察情緒並練習團隊協作。",
     "usage": "開啟 Netlify 線上主頁進行課堂投影互動；課程設計、教學資料夾與觀議課紀錄收錄於 Notion「自製教材｜SEL 光影奇航」專頁。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://sel-light-shadow-voyage.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fb9ffcf098f211191d"
@@ -144,7 +167,10 @@
     "summary": "創意思考教學演示系統（66 法腦力激盪 ＆ KJ 法歸納）",
     "description": "專為課堂創造力教學設計的「腦力激盪流程演示系統」，整合 66 法（腦力激盪）與 KJ 法（親和圖歸納）步驟引導，讓教師能配合計時與流程切換帶動小組發想與分類收斂。",
     "usage": "開啟 GitHub Pages 線上主頁，依課堂階段切換 66 法發想或 KJ 法整理模式進行投影引導。",
-    "deployTags": ["GitHub Pages", "GitHub"],
+    "deployTags": [
+      "GitHub Pages",
+      "GitHub"
+    ],
     "liveUrl": "https://ChroHarp.github.io/KL66Show",
     "repoUrl": "https://github.com/ChroHarp/KL66Show",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d8119a7d3f03515673537"
@@ -159,7 +185,11 @@
     "summary": "3D 人體血液循環音速跑酷 × 節奏供氧互動教學遊戲",
     "description": "結合 3D 越肩跑酷與節奏互動的人體血液循環教學遊戲。玩家化身為紅血球，依序穿梭右心室、肺動脈瓣、肺循環微血管、左心室、主動脈與全身微血管，在分岔路口辨識瓣膜方向並配合節奏完成氧氣交換。",
     "usage": "直接開啟線上主頁即可在瀏覽器中遊玩（支援鍵盤空白鍵／方向鍵，及行動裝置觸控／陀螺儀）；遇到血管分岔時依路標選擇正確瓣膜方向，並在微血管區抓準節奏按壓釋放氧氣與養分。",
-    "deployTags": ["Vercel", "Netlify", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "Netlify",
+      "GitHub"
+    ],
     "liveUrl": "https://circulatory-run.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/CirculatoryRun",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d811a87adf19f16687b03"
@@ -174,7 +204,10 @@
     "summary": "黑白禁手棋棋譜推演與 4元數 Node 即時同步紀錄工具",
     "description": "結合「黑白禁手棋」棋譜推演與「4元數 Node 紀錄表」的雲端協作視覺化工具，透過 Firebase 即時同步各層級（Lv）分頁、矩陣節點與疊加參照層，協助學生與研究小組共同推導高階規律與樹狀結構。",
     "usage": "開啟 Firebase 線上主頁即可建立或切換「Lv 分頁」，點擊「往上新增一列 Node」展開矩陣推演；可開啟緊密模式與參照層疊加比對，所有編輯皆會即時同步至雲端。",
-    "deployTags": ["Firebase", "GitHub"],
+    "deployTags": [
+      "Firebase",
+      "GitHub"
+    ],
     "liveUrl": "https://doublechess-fe12e.web.app",
     "repoUrl": "https://github.com/ChroHarp/DoubleChess",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d8181ace0c942fa376fd3"
@@ -189,10 +222,31 @@
     "summary": "培養空間幾何與投影推理能力的線上三視圖益智遊戲",
     "description": "以空間幾何「三視圖（前視、上視、右視）」為核心的互動推理網頁遊戲，訓練學生從二維投影線索逆向推導三維立體方塊組合，培養空間視覺化與邏輯推理能力。",
     "usage": "開啟 GitHub Pages 線上主頁，依題目提供的三視圖提示推理並擺放／點選立體積木結構，完成後可即時驗證視圖是否吻合並挑戰下一題。",
-    "deployTags": ["GitHub Pages", "GitHub"],
+    "deployTags": [
+      "GitHub Pages",
+      "GitHub"
+    ],
     "liveUrl": "https://ChroHarp.github.io/Isometric_puzzle",
     "repoUrl": "https://github.com/ChroHarp/Isometric_puzzle",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81ac88fdd3beb7d83f9d"
+  },
+  {
+    "id": "6stars-puzzle",
+    "name": "6Stars-Puzzle（六角星立體動物拼圖）",
+    "icon": "🧩",
+    "categoryId": "games",
+    "category": "互動教具與遊戲",
+    "status": "完成",
+    "summary": "依據第 65 屆全國科展理論打造的六角星正四面體動物摺紙拼圖分享站與線上套版工具",
+    "description": "依據第 65 屆全國科展國小組數學科第一名作品《尋找迷失的立體羊－解構六角星拼圖之研究》的 C1(1) 唯一解模組打造的數學摺紙互動教材分享站與模板產生工具。內建 18 款教材（原始六角羊、十二生肖及 5 款動物），提供純六角星 PNG、A4 列印學習單 PDF／PNG、教師謎底提示圖與 4 步驟 ManimGX 摺紙教學動畫。",
+    "usage": "開啟 Netlify 線上分享站可搜尋並下載 18 款教材與 A4 列印版；亦可在「線上自己套版」區拖曳動物側面圖即時產生 PNG 學習單（純前端處理不上傳）。若需本地擴充模板，可從 GitHub 專案執行 Python 驗證與生成腳本。",
+    "deployTags": [
+      "Netlify",
+      "GitHub"
+    ],
+    "liveUrl": "https://six-star-animals.netlify.app",
+    "repoUrl": "https://github.com/ChroHarp/6Stars-Puzzle",
+    "notionUrl": "https://app.notion.com/p/44018ecbcf8d8165a56dda3c0205a7ca"
   },
   {
     "id": "math-journal",
@@ -204,7 +258,10 @@
     "summary": "外文數學期刊翻譯為繁體中文並轉成專屬模板 LaTeX 的工作流",
     "description": "專為中學數理資優班設計的外文數學期刊翻譯與 LaTeX 排版工作流程，能將英文、俄文等外文數學文獻精準翻譯為繁體中文，自動清理原文引用標記並轉換為符合專屬模板的 LaTeX 程式碼。",
     "usage": "將外文期刊原文放入 origin doc/，配合 agents.md 規範交由 AI 轉譯為繁體中文 LaTeX，並存檔於 Latex Code/ 進行編譯。",
-    "deployTags": ["GitHub", "本地／雲端硬碟"],
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/Math-Journal",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81109bbac64431a00988"
@@ -219,7 +276,9 @@
     "summary": "彙整科展作品、資優教學模組與免費數學期刊的獨立研究資源入口",
     "description": "專為中小學數學領域獨立研究彙整的網路資源導覽站，收錄國教署資優教學模組、全國科展與台灣國際科展歷屆優勝作品檢索、競賽題庫及免費數學電子期刊，方便師生快速查找研究起點。",
     "usage": "開啟 Netlify 線上主頁，依「課程範本」、「國內外研究資源」、「題目庫」與「電子期刊」分類點選即可前往對應資料庫。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://majestic-crumble-4b0fbe.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d812d9198e0fca8c5d552"
@@ -234,7 +293,9 @@
     "summary": "整合圖表裁切與組版匯出的 Codex 期刊翻譯助手技能工具",
     "description": "以 Codex 全域技能（journal-translator）架構維護的學術期刊翻譯助手。由 AI 助理依原頁完成專業翻譯，搭配本地 Python 腳本負責頁面抽取、圖表裁切、LaTeX 組版與 PDF 匯出，無需額外付費 API 即可在任何專案中呼叫使用。",
     "usage": "於 Codex 或任何支援技能的開發環境中輸入 $journal-translator 或「期刊翻譯助手」啟動翻譯流程；技能規則與腳本流程詳見專案內的 SKILL.md 與 references/workflow.md（本機路徑：D:\\WebDesign\\ScientificPaperTranslator）。",
-    "deployTags": ["本地／雲端硬碟"],
+    "deployTags": [
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d813abcfaeb70c712b06f"
@@ -249,7 +310,10 @@
     "summary": "支援 TikZ 配圖、校對與 LaTeX 匯出的數學競賽題庫系統",
     "description": "以 Flask 與 Firebase 打造的數學競賽題庫與校對管理系統，支援 JHMC、科學班考古題與各類數學競賽題目歸檔、校對、圖片與 TikZ 幾何配圖、獨立詳解編寫、出題篩選及一鍵 LaTeX 考卷匯出。",
     "usage": "可於本機透過 Python / Flask 啟動 Web 介面並連線至 Firebase 題庫（jhmc-archive）進行錄題與雙欄校對；支援依來源、年分、主題篩選題目並匯出為 LaTeX 編譯檔。",
-    "deployTags": ["Firebase", "GitHub"],
+    "deployTags": [
+      "Firebase",
+      "GitHub"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/JHMC-Archive",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d8192849aee02e3771d95"
@@ -264,7 +328,10 @@
     "summary": "支援中文排版與即時 PDF 預覽的輕量級本地網頁版 LaTeX 編輯器",
     "description": "本地運作的輕量級網頁版 LaTeX 編輯器，整合 CodeMirror 5 語法高亮（Dracula 主題）、括號匹配、自動補全、中文排版與即時 PDF 雙向同步預覽；透過本機 Node.js 伺服器呼叫本地安裝的 XeTeX（xelatex）與 synctex 進行編譯。",
     "usage": "需預先於本機安裝 Node.js、XeTeX（如 MiKTeX 或 TeX Live）與 synctex；執行 node server.js 啟動本機伺服器後，開啟 http://localhost:3000 即可在左側撰寫 LaTeX 並於右側即時編譯預覽 PDF。",
-    "deployTags": ["GitHub", "本地／雲端硬碟"],
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/EzLatex",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b68381c25f4dad6cbc"
@@ -279,7 +346,10 @@
     "summary": "國中數學資優教材樹：領綱對照、延伸知識點與心智圖導航",
     "description": "協助新進國中數學教師與資優教學設計者的「數學教材樹導航網站」。將課內單元對照課綱領綱、延伸知識點與原講義節點，透過章節目錄與心智圖視覺化串聯加深加廣教材。",
     "usage": "開啟 Vercel 線上主頁，於左側選擇數學單元，中間切換章節目錄或心智圖；點擊任一知識點後，右側 Notes 欄即會顯示對應的延伸閱讀與講義預覽。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://math-tree-jge.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/MathTree",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eaa835f8076de6d7a3"
@@ -294,7 +364,9 @@
     "summary": "教導教師用自然語言與 AI 協作製作 ManimGX 數學動畫的指南網站",
     "description": "面向數學教師的「AI × ManimGX 數學教學動畫入門指南」網站，手把手引導教師如何從一個學生難懂的數學觀念出發，透過自然語言與 AI 規劃分鏡、搭建環境、製作立方差動畫、除錯與加入教學配音字幕。",
     "usage": "開啟 Netlify 線上主頁，依右上角章節目錄依序瀏覽 7 個實作步驟，並可直接複製範例提示詞與工作流程。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://ai-manim-teaching-guide.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eb8eb6c80891c9770c"
@@ -309,7 +381,10 @@
     "summary": "結合 ManimGX 與台灣口音 TTS 的數學幾何教學動畫製作庫",
     "description": "基於 ManimGX（academa-labs/manimgx）打造的 2D／3D 數學幾何動畫與教學短影音創作庫，結合微軟 Edge-TTS 台灣男聲（「雲哲」）與破音字自動校正腳本，實現旁白、字幕與數學動畫的精準時間軸同步。",
     "usage": "需於本機 Python 環境搭配 ManimGX、FFmpeg 與 edge-tts 執行；先撰寫分鏡與旁白腳本，再執行對應渲染腳本輸出含配音與字幕的 MP4 教學影片。",
-    "deployTags": ["GitHub", "本地／雲端硬碟"],
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/ManimGX-Edu",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81ffae3cee279c67f852"
@@ -324,7 +399,10 @@
     "summary": "圓內擺線與圓外擺線及包絡線生成的動態幾何觀察工具",
     "description": "用於觀察「圓內擺線（Hypocycloid）」與「圓外擺線（Epicycloid）」及包絡線生成的動態數學視覺化網頁，幫助學生直觀理解滾動圓半徑比例對幾何軌跡形狀的影響。",
     "usage": "開啟 GitHub Pages 線上主頁，調整定圓與動圓參數即可即時觀看軌跡與包絡線演化過程。",
-    "deployTags": ["GitHub Pages", "GitHub"],
+    "deployTags": [
+      "GitHub Pages",
+      "GitHub"
+    ],
     "liveUrl": "https://ChroHarp.github.io/EnvelopeModel",
     "repoUrl": "https://github.com/ChroHarp/EnvelopeModel",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d815ca42ae461ec4fbc88"
@@ -339,7 +417,10 @@
     "summary": "感染方塊規則的網頁互動模擬教具（GitHub Pages）",
     "description": "感染方塊規則的純網頁互動模擬教具，讓學生直接在瀏覽器棋盤上擺放初始方塊、觀察傳染擴散與邊界極值變化，適合作為數學探究與策略推演的課堂入門操作工具。",
     "usage": "開啟 GitHub Pages 線上主頁即可直接點擊格位進行模擬與測試；適合教師於課堂投影演示規則，或讓學生先行實驗猜想。",
-    "deployTags": ["GitHub Pages", "GitHub"],
+    "deployTags": [
+      "GitHub Pages",
+      "GitHub"
+    ],
     "liveUrl": "https://ChroHarp.github.io/InfectSquare",
     "repoUrl": "https://github.com/ChroHarp/InfectSquare",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d817582bddf76b2205c1b"
@@ -354,10 +435,48 @@
     "summary": "黑白禁手棋的 3D 博弈樹與層級結構視覺化工具",
     "description": "專為黑白禁手棋數學結構設計的 3D 博弈樹（Game Tree）視覺化網站，能運算並立體呈現盤面狀態之間的遞迴展開與層級關聯，輔助獨立研究觀察空間對稱與分支結構。",
     "usage": "開啟 Vercel 線上主頁，透過滑鼠拖曳旋轉與滾輪縮放探索 3D 棋譜節點樹，可依需求切換顯示層級與節點狀態。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://double-chess3-d-map.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/DoubleChess3DMap",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fdb1e2e0b5d3a7b5e4"
+  },
+  {
+    "id": "hollow-purple-three",
+    "name": "虛式茈（Three.js 參數化 3D 模型）",
+    "icon": "🟣",
+    "categoryId": "math",
+    "category": "數學與研究工具",
+    "status": "完成",
+    "summary": "利用 Three.js 呈現可操作旋轉、圖層切換及動態效果的參數化光束與岩石模型。",
+    "description": "僅收錄 2026-12-25 修訂版 Hollow-Purple-Three.html 的個人數學建模實驗。以 Three.js 顯示多層參數化幾何形體（核心、螺旋、岩石帶），呈現參數式與立體造型的連結，支援從不同視角觀察並比較各幾何層。",
+    "usage": "提供主視角及正／側／背面與近景切換、滑鼠拖曳旋轉與縮放，並可切換各圖層顯示、控制動畫播放速度與發光強度。目前僅存於本機／個人 Library，尚無公開部署網址。",
+    "deployTags": [
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "",
+    "repoUrl": "",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d811f887bcefaaa955a80"
+  },
+  {
+    "id": "math-plamo",
+    "name": "Math-Plamo（數學普拉模）",
+    "icon": "📐",
+    "categoryId": "math",
+    "category": "數學與研究工具",
+    "status": "開發中",
+    "summary": "整合參數曲線、曲面、GeoGebra、傅立葉級數與包絡線的數學講座互動 HTML 簡報。",
+    "description": "中山大學青年科學人才培育計畫的 120 分鐘數學講座互動 HTML 簡報，以鋼彈模型與原有數學研究引入互動探究。從圓的參數式、曲線延伸到曲面、擺線、傅立葉級數與包絡線，整合 KaTeX 公式排版與 GeoGebra 原檔。",
+    "usage": "可於簡報內即時調整參數、拖曳動點、控制動畫進度與載入 GeoGebra 模型，並支援逐步揭示、跳頁、講者備註與 QR Code。目前由 GitHub 維護，尚待最終彩排與公開部署。",
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "",
+    "repoUrl": "https://github.com/ChroHarp/Math-Plamo",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81de8a24e30dee7f934a"
   },
   {
     "id": "psjh-gifted-114-showcase",
@@ -369,7 +488,9 @@
     "summary": "平興國中數理資優班 114 學年度期末成果發表會任務式流程網站",
     "description": "平興國中數理資優資源班「114 學年度期末成果發表會」專屬活動網站，以任務關卡式時間軸（Mission 00–06）即時引導與會家長與師生掌握開幕、研究成果發表、作品參觀、親子密室逃脫與 IGP 會議流程。",
     "usage": "開啟 Netlify 線上主頁即可查看即時活動流程、各場次時間與導覽資訊。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://psjh-gifted-114-showcase.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eebd6ac8b009b81dc3"
@@ -384,7 +505,10 @@
     "summary": "保護學生個資、完全離線運作的資優班本地端 IGP 登打管理系統",
     "description": "專為資優班個別輔導計畫（IGP）設計的本地端資料庫登打與管理系統。考量學生個資保護需求，全程採用本機伺服器與 SQLite 資料庫運作，不上傳雲端，方便教師高效率填寫、檢核與匯出 IGP 文件。",
     "usage": "需於本機安裝 Python 3.13 與 uv 套件管理工具；依專案 README 啟動本機 Web 服務後，於瀏覽器開啟本機網址即可登打與管理學生 IGP 資料。",
-    "deployTags": ["GitHub", "本地／雲端硬碟"],
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/IGP-local",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81019c1def3c631fab95"
@@ -399,7 +523,9 @@
     "summary": "搭配班級圖書系統使用的 Android 行動端借閱管理 App",
     "description": "專為班級圖書館設計的 Android 原生管理應用程式（Gradle 專案），搭配平興數資圖書借閱系統使用，讓師生可透過手機便利進行條碼掃描、借還書作業與藏書盤點。",
     "usage": "以 Android Studio 開啟儲存庫並配置 Android SDK，透過 Gradle 建置與安裝 APK 至 Android 裝置使用。",
-    "deployTags": ["GitHub"],
+    "deployTags": [
+      "GitHub"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/class-library-android",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d810f8b88dac6158ea7e4"
@@ -414,7 +540,10 @@
     "summary": "基於 Firebase 的平興數資班級圖書借閱與藏書管理網頁系統",
     "description": "以 Firebase（Hosting + Firestore + Storage + Cloud Functions）打造的「平興數資圖書借閱系統」網頁版，提供班級藏書查詢、借還書管理與雲端即時狀態同步，並可與 Android 行動版 App 共享資料庫。",
     "usage": "直接開啟 Firebase Hosting 線上主頁，即可進行書籍檢索、借閱登記與歸還管理（Firebase 專案：psjh-ez-library）。",
-    "deployTags": ["Firebase", "本地／雲端硬碟"],
+    "deployTags": [
+      "Firebase",
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "https://psjh-ez-library.web.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81189a24ef204d0cc03a"
@@ -429,7 +558,9 @@
     "summary": "平興國中數理資優班對外官網與互動探索教室入口主站",
     "description": "平興國中數理資優班對外官方網站，整合「探索教室」互動首頁入口（自動展示最新消息、教室全景瀏覽）與傳統官網首頁（home.html），呈現課程理念、榮譽榜與活動成果。",
     "usage": "開啟學校官網線上主頁瀏覽課程介紹與最新消息；完整規劃設計細節可檢視 Notion「平興數資・探索教室」專頁。",
-    "deployTags": ["本地／雲端硬碟"],
+    "deployTags": [
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "https://www.psjh.tyc.edu.tw/PSJHGifted/",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d8127a6a4e98c65d0b288"
@@ -444,7 +575,10 @@
     "summary": "平興國中數理資優班與專題研究社歷年獲獎紀錄展示頁",
     "description": "專門展示平興國中數理資優班與專題研究社歷年對外競賽獲獎紀錄的靜態網頁系統，透過清楚的年度與獎項版面呈現學生科展、數學與科技競賽成果，便於招生宣傳與校內外查閱。",
     "usage": "直接開啟 GitHub Pages 線上主頁即可依年份或類別瀏覽歷屆獲獎紀錄。",
-    "deployTags": ["GitHub Pages", "GitHub"],
+    "deployTags": [
+      "GitHub Pages",
+      "GitHub"
+    ],
     "liveUrl": "https://ChroHarp.github.io/PSJH-Honor",
     "repoUrl": "https://github.com/ChroHarp/PSJH-Honor",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81708913ca1d10b4200c"
@@ -459,7 +593,10 @@
     "summary": "以 Three.js 打造的平興數資 3D 互動探索教室展示網站",
     "description": "以 Three.js 製作的平興國中數理資優班 3D 互動探索教室，支援桌面與手機瀏覽 WebGL 場景，點擊教室展品即可進入課程介紹、學生作品、活動照片與榮譽榜。",
     "usage": "開啟 Vercel 線上主頁進入 3D WebGL 探索教室，點擊教室內各項展品即可檢視對應班級介紹與成果內容。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://interaction-classroom.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/InteractionClassroom",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81a5a972e79e3dce79dc"
@@ -474,10 +611,47 @@
     "summary": "結合瀏覽器表單、Google 試算表與定時通知的資源班作業登記系統",
     "description": "透過瀏覽器前端表單與 Google 試算表＋Apps Script 串接的資源班／分組班作業登記系統，老師掃描教室 QR Code 即可快速登記當日作業，並定時彙整推播通知。",
     "usage": "於本地或學校內網部署前端表單（本機路徑：D:\\OneDrive\\Web Design\\Homework），搭配 Google 試算表與 GAS 排程腳本運作；完整教學與程式碼收錄於 Notion「[AI輔助]-資源班作業登記系統」專頁。",
-    "deployTags": ["本地／雲端硬碟"],
+    "deployTags": [
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81bd8351e8d37b229562"
+  },
+  {
+    "id": "paxlet",
+    "name": "Paxlet（課堂互動回應牆）",
+    "icon": "💬",
+    "categoryId": "class",
+    "category": "班級系統",
+    "status": "完成",
+    "summary": "Firebase 課堂回應牆，具學生模式、回應與塗鴉、資料匯入及雲端同步等功能。",
+    "description": "依教學需求自行打造的課堂即時回應牆工具，支援文字、圖片與塗鴉回應，教師可發起主題並整理不同區塊，讓全班透過學生模式提交想法並在投影幕即時呈現與歸納討論。",
+    "usage": "包含塗鴉筆、橡皮擦、背景設定、舊檔讀取及資料匯入／匯出功能；本機保留 Web 版與 Firebase/Firestore 雲端同步設定，目前尚無可驗證之公開部署網址。",
+    "deployTags": [
+      "Firebase",
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "",
+    "repoUrl": "",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81989490ce20e7e42291"
+  },
+  {
+    "id": "psjh-gifted-2027-deid",
+    "name": "平興數理資優班十週年招生簡報（2027 去識別版）",
+    "icon": "🎓",
+    "categoryId": "class",
+    "category": "班級系統",
+    "status": "完成",
+    "summary": "呈現資優教育理念、課程資源與學習成果，目錄僅收錄公開展示用的去識別 PDF。",
+    "description": "平興國中數理資優班十週年招生說明簡報的公開去識別版本（PSJH-Gifted-Edu-2027-deid.pdf）。以教育理念、七八九年級課程規劃、學習資源、研究成果與校際交流建立完整敘事，協助家長理解資優教育脈絡。",
+    "usage": "直接開啟 Google Drive 公開連結即可瀏覽去識別版 PDF 簡報（不收錄未去識別之原始簡報或學生照片素材）。",
+    "deployTags": [
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "https://drive.google.com/file/d/1NDukfXZOUEid2wD4Y6E9t_tDGJhvH8gi/view",
+    "repoUrl": "",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81e7bc4ae8993f29b306"
   },
   {
     "id": "start-ai-motor",
@@ -489,7 +663,9 @@
     "summary": "ESP32 智慧小車、循跡與舵機控制之 13 堂課入課範例與教材庫",
     "description": "包含 13 堂課教師版課程規劃（COURSE_PLAN.md）、開發日誌與多個 ESP32 智慧小車／循跡／舵機 Arduino 範例與測試程式，專為 AI 智慧小車入課教學與競賽設計。",
     "usage": "前往 GitHub 儲存庫下載教材與 Arduino 範例程式，並可配合 Notion「AI Coding × 智慧小車 — 用 AI 學寫程式控制機器人」課程專頁進行 13 堂課教學。",
-    "deployTags": ["GitHub"],
+    "deployTags": [
+      "GitHub"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/StartAIMotor",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d816296d9e229f22fdf78"
@@ -504,7 +680,10 @@
     "summary": "整合課程入口、A4 教學講義與 HTML 簡報的資優教師 AI 工作手冊",
     "description": "「AI 備課到互動教材」研習工作坊的完整網站專案，整合入口頁、A4 教學講義（/handout）與 Markdown 驅動的 43 張 HTML 互動簡報（/slides/ai-prep-to-interactive）。",
     "usage": "開啟 Vercel 線上主頁即可切換瀏覽研習入口頁、A4 講義或線上簡報；詳細課程脈絡與講義 PDF 可參考 Notion「自製教材｜AI備課生產線」專頁。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://ai-handout-workshop.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/ai-handout-workshop",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81839df5fab043f0eac1"
@@ -519,7 +698,10 @@
     "summary": "講座現場手機即時投票與大螢幕 AI 素養分布視覺化儀表板",
     "description": "專為研習與講座現場設計的即時統計互動工具。觀眾透過手機完成兩步驟快速投票，大螢幕端即刻呈現群體對 AI 使用程度與能力評價的二維認知分布圖，並支援帶入歷史場次資料進行比較討論。",
     "usage": "主持人於大螢幕開啟 Vercel 主頁展示即時統計儀表板，並引導現場觀眾以手機掃碼投票；可依需求切換顯示「今日資料」或疊加「歷史資料」對比趨勢。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://ai-radar-pink.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/ai-radar",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d819da862d5a55e30b873"
@@ -534,7 +716,9 @@
     "summary": "臺北市新進教師研習專用之 AI 備課六步驟互動簡報網頁",
     "description": "面向臺北市新進教師與實務備課研習的「AI 備課到互動教材｜從課程構想到教材上線」互動簡報網頁，以 SEL 光影奇航為實作案例，示範從課程藍圖、講義、學習單、HTML 簡報到公開網址上線的六步驟工作流。",
     "usage": "開啟 Netlify 線上主頁即可直接投影簡報並切換各步驟教材成果與大綱。",
-    "deployTags": ["Netlify"],
+    "deployTags": [
+      "Netlify"
+    ],
     "liveUrl": "https://charming-buttercream-eaf430.netlify.app",
     "repoUrl": "",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b09489ef7c977022c2"
@@ -549,10 +733,65 @@
     "summary": "台語逐句聆聽、台羅拼音對照與螢光筆標記練習網頁教材",
     "description": "收錄〈阿媽的查某囝〉、〈阮兜的糖霜丸〉、〈苦瓜哪會苦〉等篇目的台語逐句聆聽、逐詞台羅拼音對照與螢光筆標記練習網站。",
     "usage": "開啟線上教材網頁選擇篇目，即可點擊逐句播放台語音檔、對照台羅拼音並使用螢光筆標記練習重點；完整說明見 Notion「自製教材｜慢慢唸：台語朗讀練習」專頁。",
-    "deployTags": ["Netlify", "GitHub"],
+    "deployTags": [
+      "Netlify",
+      "GitHub"
+    ],
     "liveUrl": "https://taiwanese-reading-ama.chroharp.chatgpt.site/",
     "repoUrl": "https://github.com/ChroHarp/TaianeseReading",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d8180a76df60c1a67b754"
+  },
+  {
+    "id": "sel-light-shadow-teachers",
+    "name": "SEL 光影奇航｜教師分享版互動簡報",
+    "icon": "✨",
+    "categoryId": "ai",
+    "category": "AI 教學與備課",
+    "status": "完成",
+    "summary": "為資優教師專業分享重新設計的 HTML 簡報，呈現 SEL 光影營隊歷程與教育反思。",
+    "description": "與學生營隊版目標不同，專為資優教師專業交流重新設計的獨立 HTML 簡報。採用教學攝影誌構圖（米白底、大照片、側欄圖說），以課程情境、光影創作與 SEL 學習歷程為主軸呈現教學引導與反思。",
+    "usage": "開啟 Netlify 線上主頁即可投影分享，講者可透過點擊逐步揭示觀察、提問與教學反思內容，方便控制現場討論節奏。",
+    "deployTags": [
+      "Netlify"
+    ],
+    "liveUrl": "https://sel-light-shadow-teachers.netlify.app",
+    "repoUrl": "",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81418493c78317aa9fa5"
+  },
+  {
+    "id": "group-edit",
+    "name": "GroupEdit（資優數學教材編輯社群）",
+    "icon": "🗂️",
+    "categoryId": "ai",
+    "category": "AI 教學與備課",
+    "status": "完成",
+    "summary": "以單頁互動教材呈現資優數學教材社群工作流程，附 Mermaid 流程圖、Playbook 與迷你看板。",
+    "description": "為桃園市國中資優數學教材編輯社群設計的單頁互動教材，將八步共編流程（共識會議、蒐集知識點、課程結構、目錄確認、編撰內容、進度確認、完成初稿、迭代改善）整理為可邊學邊操作的網頁。",
+    "usage": "包含可重繪並下載 SVG 的 Mermaid 流程圖、社群 Playbook、可新增／移動卡片的教學用迷你看板（支援 JSON 匯出與列印）及雲端協作工具速查。目前保留於本地，未提供公開連結。",
+    "deployTags": [
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "",
+    "repoUrl": "",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d8144b1d6f82ad203b56d"
+  },
+  {
+    "id": "ai-reserch-guidence",
+    "name": "AI-Reserch-Guidence（AI 在獨立研究指導中的應用）",
+    "icon": "🔍",
+    "categoryId": "ai",
+    "category": "AI 教學與備課",
+    "status": "完成",
+    "summary": "新竹市資優教師研習互動簡報，使用 Markdown 內容庫與 HTML 渲染引擎分離的架構。",
+    "description": "V3.6 定案版共 48 頁、150 分鐘的新竹市資優教師研習互動簡報，涵蓋研究問題演化、文獻查證、公開研究案例、認知外包風險與教師把關。採用 slides.md 內容庫與 HTML/CSS/JS 渲染引擎分離架構，方便臨場調整講綱與配時。",
+    "usage": "可從 GitHub 取得完整簡報專案並直接編輯 slides.md 更新內容、講者備註與提示詞；播放端支援提示詞一鍵複製、逐步揭示、倒數計時與跳頁。目前尚未正式線上部署。",
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "",
+    "repoUrl": "https://github.com/ChroHarp/AI-Reserch-Guidence",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81f581cddd07cd9e5e91"
   },
   {
     "id": "line-webhook",
@@ -564,7 +803,10 @@
     "summary": "部署於 Vercel 的輕量級 LINE Bot Webhook 接收與事件解析服務",
     "description": "部署於 Vercel Serverless Functions 的輕量級 LINE Bot Webhook 接收端（api/webhook.js），用於接收並解析 LINE Messaging API 的 POST 事件、擷取群組／個人 sourceId，方便快速串接作業通知或自動化機器人。",
     "usage": "將 LINE Developers Console 的 Webhook URL 指向部署後的 Vercel 端點（/api/webhook）；可於本機透過 vercel dev 進行測試，或依需求擴充事件回覆與 GAS 轉送邏輯。",
-    "deployTags": ["Vercel", "GitHub"],
+    "deployTags": [
+      "Vercel",
+      "GitHub"
+    ],
     "liveUrl": "https://line-webhook-tan.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/line-webhook",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81d18bd0c23586367d39"
@@ -579,7 +821,10 @@
     "summary": "支援 OpenCV 離線與 Gemini 混合模式的 Streamlit 點陣轉 SVG 工具",
     "description": "基於 Streamlit 打造的點陣圖轉向量（Bitmap to SVG）轉換工具，支援將 JPG／PNG 圖片轉換為可編輯的 SVG 向量圖檔；可選擇完全離線使用 OpenCV 演算法，或搭配 Gemini 進行混合式智慧向量化處理。（註：尚未開發完成）",
     "usage": "於本機 Python 環境安裝相依套件後執行 streamlit run 啟動網頁操作介面，上傳圖片並選擇轉換模式（純本地 OpenCV 或 Gemini 混合模式）即可預覽與下載 SVG。",
-    "deployTags": ["GitHub", "本地／雲端硬碟"],
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/img2vec",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fbb0cec02bcda555e7"
@@ -594,7 +839,10 @@
     "summary": "結合 GitHub、Google Drive 與 Colab 的 AI 影音生成協作工作區",
     "description": "整合 GitHub 程式碼同步、Google Drive 大型模型與素材儲存、Google Colab 雲端 GPU 運算與 Windows 本機 Agent 協作的 AI 影片生成與處理工作區，用於自動化影音實驗與交接追蹤。",
     "usage": "透過 GitHub 同步腳本與進度文件，並於 Google Colab 掛載 Google Drive 執行影片生成／後製筆記本。",
-    "deployTags": ["GitHub", "本地／雲端硬碟"],
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/colab-ai-video-workspace",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d8175a0cce2528e392809"
@@ -609,10 +857,31 @@
     "summary": "結合 Edge TTS 與 Google Colab 的台灣口音教學影片 AI 語音管線",
     "description": "專為數學教學動畫專案（如 ManimGX-Edu）打造的 AI 語音合成與聲線轉換實驗室，結合本機微軟 Edge TTS（台灣男聲 zh-TW-YunJheNeural）與 Google Colab 雲端聲線轉換工具，產出高辨識度且自然流暢的台灣口音教學旁白。",
     "usage": "於本機執行 Edge TTS 腳本產生初版旁白音檔，再搭配專案提供的 Google Colab 筆記本進行聲線轉換與後製。",
-    "deployTags": ["GitHub", "本地／雲端硬碟"],
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/Colab-VoiceLab",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b687eae08b1134fa80"
+  },
+  {
+    "id": "interaction-office",
+    "name": "InteractionOffice（HD-2D 沉浸式互動辦公室）",
+    "icon": "🏛️",
+    "categoryId": "automation",
+    "category": "自動化與開發工具",
+    "status": "開發中",
+    "summary": "以像素風遺跡環廊串連入口與七個分類站點，提供作品導覽、清單搜尋及專案詳情。",
+    "description": "以 HD-2D 像素風奇幻遺跡環廊展示教學與研究作品集的互動導覽網站，資料同步自 Notion「開發專案目錄」。訪客可沿途漫步探索七大分類站點，或切換至清單搜尋模式檢視同一份作品詳情。",
+    "usage": "滾輪或方向鍵可於環廊間移動，點擊分類或 0–7 鍵快速跳站；亦可切換至全區清單搜尋並點開專案詳情與外部連結。原始碼公開於 GitHub，目前持續迭代中。",
+    "deployTags": [
+      "GitHub",
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "",
+    "repoUrl": "https://github.com/ChroHarp/InteractionOffice",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d816c8edccdd663532161"
   },
   {
     "id": "fusion360-voronoi-pattern",
@@ -624,9 +893,45 @@
     "summary": "可在 Fusion 360 平面自動生成 Voronoi 輕量化開孔的 Python 外掛",
     "description": "獨立維護與修改的 Autodesk Fusion 360 Python 外掛（Fork 修改版），可在鈑金或平面幾何面上自動生成 Voronoi 泰森多邊形輕量化開孔圖案，適用於 3D 列印、雷射切割與機構減重設計。",
     "usage": "下載儲存庫並放入 Fusion 360 的 AddIns 資料夾，於軟體內啟動外掛後選取目標平面與開孔參數即可生成 Voronoi 圖樣。",
-    "deployTags": ["GitHub"],
+    "deployTags": [
+      "GitHub"
+    ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/fusion360-voronoi-pattern",
     "notionUrl": "https://app.notion.com/p/42818ecbcf8d818d8be0ef9a88d16004"
+  },
+  {
+    "id": "grayscale23d",
+    "name": "Grayscale23D（灰階浮雕 3D 生成器）",
+    "icon": "🗿",
+    "categoryId": "hardware",
+    "category": "硬體與 3D 設計",
+    "status": "開發中",
+    "summary": "將灰階圖片轉為可調浮雕高度與底板厚度的 STL／STEP 模型。",
+    "description": "結合前端 3D 預覽介面與 Python Flask 後端的影像轉浮雕工具，透過 trimesh 與 CadQuery 將每個像素的灰階值映射為高度，產生帶底板與邊牆的閉合 3D 浮雕網格，支援 STL 與 STEP 輸出。",
+    "usage": "於本機啟動 Flask 後端並上傳灰階圖像，調整浮雕最高高度、底板厚度、每像素尺寸與 Gaussian 平滑半徑，即時預覽並切換線框後下載 STL／STEP 模型。目前為本地開發原型，尚未部署公開網址。",
+    "deployTags": [
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "",
+    "repoUrl": "",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81b3b4f1e5ef6ee84d67"
+  },
+  {
+    "id": "fusion360-3d-print-handout",
+    "name": "Fusion 360 與 3D 列印實作講義（最新修訂版）",
+    "icon": "🛠️",
+    "categoryId": "hardware",
+    "category": "硬體與 3D 設計",
+    "status": "完成",
+    "summary": "第9章參數化可調尺寸手機架、延伸單元月球透光燈罩，以逐步操作完成模型與 STL 輸出。",
+    "description": "2026-11-27 最新修訂版 Word 實作講義（Fusion360_第9章與第10章_手機架實作講義.docx）。第 9 章引導以使用者參數建立可調尺寸手機架；延伸單元結合 Photopea 去背灰階縮放、AI 球面校正與 ItsLitho 製作月球透光燈罩並輸出 STL。",
+    "usage": "講義包含學習目標、參數表、逐步操作截圖與完成檢核，適合中階 3D 建模與創客課程使用。原檔保存於個人 Library，尚無公開下載網址。",
+    "deployTags": [
+      "本地／雲端硬碟"
+    ],
+    "liveUrl": "",
+    "repoUrl": "",
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81c3a6f3d001288c16a8"
   }
 ]

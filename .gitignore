@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 studio/out/
 assets/ruins/raw/
+__pycache__/
+*.pyc

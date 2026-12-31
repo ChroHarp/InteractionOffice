@@ -58,6 +58,15 @@ export class SceneFx {
     ];
   }
 
+  prewarmStop(stopId, img) {
+    if (!img) return;
+    if (stopId === 'math') {
+      this._ensureMathCache(img);
+    } else if (stopId === 'ai') {
+      this._ensureAiCache(img);
+    }
+  }
+
   _ensureMathCache(img) {
     if (this._mathCache || !img) return this._mathCache;
     const { data } = createSampleCanvas(img);
@@ -308,9 +317,288 @@ export class SceneFx {
         }
         gCtx.restore();
       } else if (stop.id === 'ai') {
-        // Gentle breathing luminescence over alchemy flasks, floor runes & open spellbooks
+        // True 3D depth-sorted orbiting light streams around the central magic orb (all behind hero)
+        const chroma = 0.5 + 0.5 * Math.sin(timeSec * 0.58 + Math.sin(timeSec * 0.23) * 1.1);
+        const rawFlux =
+          0.46 +
+          0.26 * Math.sin(timeSec * 0.87) +
+          0.18 * Math.sin(timeSec * 1.63 + 1.4) +
+          0.12 * Math.sin(timeSec * 2.71 + 0.5);
+        const aiFlux = Math.max(0, Math.min(1, rawFlux));
+        const surge = aiFlux * aiFlux;
+
+        const mixBeam = (c, a) => {
+          const r = Math.round(182 + (78 - 182) * c);
+          const g = Math.round(104 + (234 - 104) * c);
+          const b = 255;
+          return `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+        };
+        const mixCore = (c, a) => {
+          const r = Math.round(230 + (184 - 230) * c);
+          const g = Math.round(198 + (248 - 198) * c);
+          const b = 255;
+          return `rgba(${r}, ${g}, ${b}, ${a.toFixed(3)})`;
+        };
+
+        // Exact measured orb geometry (dx=51, dy=106, sphere occlusion r=25.5 virtual px)
+        const orbX = (centerX + 51) * scaleX;
+        const orbY = 106 * scaleY;
+        const orbClipR = 25.5 * scaleX;
+
+        // 4 tilted 3D elliptical orbits (rx strictly > orbClipR so sin(θ)=0 handoff is outside the sphere)
+        const orbitSpecs = [
+          { rx: 36, ry: 12, tilt: -0.46, speed: 0.72, span: 2.35, ph: 0.3, w: 3.1, colOff: 0.0 },
+          { rx: 44, ry: 16, tilt: 0.34, speed: -0.58, span: 2.10, ph: 2.1, w: 2.7, colOff: 0.5 },
+          { rx: 54, ry: 19, tilt: -0.22, speed: 0.46, span: 2.55, ph: 4.0, w: 2.4, colOff: 0.25 },
+          { rx: 64, ry: 23, tilt: 0.58, speed: -0.66, span: 1.85, ph: 5.2, w: 2.2, colOff: 0.75 }
+        ];
+
+        const drawOrbitRibbonPass = (isFront) => {
+          const segs = 24;
+          const depthAlpha = isFront ? 1.0 : 0.52;
+          const depthWidth = isFront ? 1.0 : 0.72;
+          for (let oi = 0; oi < orbitSpecs.length; oi++) {
+            const os = orbitSpecs[oi];
+            const headTheta = os.ph + timeSec * os.speed;
+            const dir = os.speed >= 0 ? -1 : 1; // trail behind moving head
+            const rx = os.rx * scaleX;
+            const ry = os.ry * scaleY;
+            const wCol = 0.5 + 0.5 * Math.sin(Math.PI * 2 * (chroma * 0.7 + os.colOff));
+            const flux = 0.62 + 0.38 * Math.sin(timeSec * (1.05 + oi * 0.27) + oi * 1.9);
+            const tilt = os.tilt + Math.sin(timeSec * 0.24 + oi * 1.4) * 0.05;
+
+            gCtx.save();
+            gCtx.translate(orbX, orbY);
+            gCtx.rotate(tilt);
+            gCtx.lineCap = 'round';
+            gCtx.lineJoin = 'round';
+
+            for (let i = 0; i < segs; i++) {
+              const u0 = i / segs;
+              const u1 = (i + 1) / segs;
+              const um = (u0 + u1) * 0.5;
+              const t0 = headTheta + dir * u0 * os.span;
+              const t1 = headTheta + dir * u1 * os.span;
+              const tm = (t0 + t1) * 0.5;
+
+              const z = Math.sin(tm);
+              if (isFront ? z < 0 : z >= 0) continue;
+
+              // Smooth tapered envelope with brighter comet-like leading head (u -> 0)
+              const taper = Math.sin(um * Math.PI);
+              const headBoost = 0.55 + 0.95 * Math.pow(1 - um, 1.8);
+              const env = taper * headBoost;
+              if (env <= 0.04) continue;
+
+              const x0 = Math.cos(t0) * rx;
+              const y0 = Math.sin(t0) * ry;
+              const x1 = Math.cos(t1) * rx;
+              const y1 = Math.sin(t1) * ry;
+
+              const baseW = os.w * depthWidth * (0.45 + 0.75 * taper) * scaleX;
+              const aOuter = Math.min(0.28, (0.09 + 0.09 * surge) * env * flux * depthAlpha);
+              const aCore = Math.min(0.42, (0.14 + 0.14 * surge) * env * flux * depthAlpha);
+
+              // Outer soft glow pass
+              gCtx.strokeStyle = mixBeam(wCol, aOuter);
+              gCtx.lineWidth = baseW * 2.15;
+              gCtx.beginPath();
+              gCtx.moveTo(x0, y0);
+              gCtx.lineTo(x1, y1);
+              gCtx.stroke();
+
+              // Crisp luminous inner core pass
+              gCtx.strokeStyle = mixCore(wCol, aCore);
+              gCtx.lineWidth = Math.max(0.8, baseW * 0.72);
+              gCtx.beginPath();
+              gCtx.moveTo(x0, y0);
+              gCtx.lineTo(x1, y1);
+              gCtx.stroke();
+            }
+
+            // Bright soft comet head spark when the head is on this depth pass
+            if (isFront ? Math.sin(headTheta) >= 0 : Math.sin(headTheta) < 0) {
+              const hx = Math.cos(headTheta) * rx;
+              const hy = Math.sin(headTheta) * ry;
+              const hr = (isFront ? 7.5 : 5.0) * scaleX;
+              const hGrad = gCtx.createRadialGradient(hx, hy, 0, hx, hy, hr);
+              hGrad.addColorStop(0, mixCore(wCol, (isFront ? 0.44 : 0.22) * flux));
+              hGrad.addColorStop(0.5, mixBeam(wCol, (isFront ? 0.20 : 0.10) * flux));
+              hGrad.addColorStop(1, mixBeam(wCol, 0));
+              gCtx.fillStyle = hGrad;
+              gCtx.beginPath();
+              gCtx.arc(hx, hy, hr, 0, Math.PI * 2);
+              gCtx.fill();
+            }
+            gCtx.restore();
+          }
+        };
+
+        // 16 3D-orbiting drifting motes on tilted elliptical tracks (rx=32..68, ry=10..26)
+        const drawOrbitMotesPass = (isFront) => {
+          for (let m = 0; m < 16; m++) {
+            const frac = m / 15;
+            const rx = (32 + ((m * 19) % 37)) * scaleX;
+            const ry = (10 + ((m * 11) % 17)) * scaleY;
+            const tilt = ((m % 5) - 2) * 0.26 + Math.sin(timeSec * 0.18 + m) * 0.04;
+            const speed = (0.34 + (m % 4) * 0.13) * (m % 2 === 0 ? 1 : -1);
+            const theta = m * 2.39996 + timeSec * speed;
+            const z = Math.sin(theta);
+            if (isFront ? z < 0 : z >= 0) continue;
+
+            const lx = Math.cos(theta) * rx;
+            const ly = Math.sin(theta) * ry;
+            const ct = Math.cos(tilt);
+            const st = Math.sin(tilt);
+            const mx = orbX + lx * ct - ly * st;
+            const my = orbY + lx * st + ly * ct;
+
+            const depthScale = isFront ? 1.12 : 0.78;
+            const depthAlpha = isFront ? 1.0 : 0.55;
+            const twinkle = 0.55 + 0.45 * Math.sin(timeSec * (2.1 + (m % 3) * 0.6) + m * 1.7);
+            const mRad = (1.15 + (m % 3) * 0.45) * depthScale * scaleX;
+            const mCol = (m % 2 === 0) ? chroma : 1 - chroma;
+            const alpha = (0.28 + 0.28 * surge) * twinkle * depthAlpha * (0.8 + 0.2 * (1 - frac));
+
+            if (isFront) {
+              const haloR = mRad * 3.4;
+              const mg = gCtx.createRadialGradient(mx, my, 0, mx, my, haloR);
+              mg.addColorStop(0, mixCore(mCol, alpha));
+              mg.addColorStop(0.5, mixBeam(mCol, alpha * 0.45));
+              mg.addColorStop(1, mixBeam(mCol, 0));
+              gCtx.fillStyle = mg;
+              gCtx.beginPath();
+              gCtx.arc(mx, my, haloR, 0, Math.PI * 2);
+              gCtx.fill();
+            } else {
+              gCtx.fillStyle = mixCore(mCol, alpha);
+              gCtx.beginPath();
+              gCtx.arc(mx, my, mRad, 0, Math.PI * 2);
+              gCtx.fill();
+            }
+          }
+        };
+
         gCtx.save();
         gCtx.globalCompositeOperation = 'lighter';
+
+        // === PASS 1: BEHIND THE ORB (inverse-circle clip cleanly hides pixels behind sphere) ===
+        gCtx.save();
+        gCtx.beginPath();
+        gCtx.rect(orbX - 420 * scaleX, orbY - 280 * scaleY, 840 * scaleX, 560 * scaleY);
+        gCtx.arc(orbX, orbY, orbClipR, 0, Math.PI * 2, true);
+        gCtx.clip('evenodd');
+
+        // 8 organic uneven radiating light rays originating from the orb center
+        const raySpecs = [
+          { base: 0.15, drift: 0.12, f1: 0.91, f2: 1.73, ph: 0.2, w: 0.24, cOff: 0.0 },
+          { base: 0.92, drift: -0.10, f1: 1.13, f2: 2.09, ph: 1.4, w: 0.28, cOff: 0.45 },
+          { base: 1.72, drift: 0.14, f1: 0.83, f2: 1.91, ph: 2.6, w: 0.22, cOff: 0.85 },
+          { base: 2.55, drift: -0.13, f1: 1.27, f2: 2.31, ph: 3.8, w: 0.25, cOff: 0.25 },
+          { base: 3.35, drift: 0.11, f1: 1.07, f2: 2.17, ph: 4.7, w: 0.22, cOff: 0.7 },
+          { base: 4.18, drift: -0.15, f1: 0.97, f2: 1.87, ph: 5.5, w: 0.26, cOff: 0.15 },
+          { base: 4.96, drift: 0.10, f1: 1.21, f2: 2.41, ph: 0.9, w: 0.24, cOff: 0.6 },
+          { base: 5.70, drift: -0.11, f1: 0.89, f2: 1.67, ph: 2.1, w: 0.27, cOff: 0.95 }
+        ];
+        const innerR = 10 * scaleX;
+        for (const rs of raySpecs) {
+          const ang = rs.base + timeSec * rs.drift + Math.sin(timeSec * 0.43 + rs.ph) * 0.16;
+          const rayFlux = Math.pow(
+            Math.max(0, 0.45 + 0.35 * Math.sin(timeSec * rs.f1 + rs.ph) + 0.26 * Math.sin(timeSec * rs.f2 + rs.ph * 1.9)),
+            1.8
+          );
+          if (rayFlux < 0.04) continue;
+
+          // Attenuate rays pointing toward the upper-left UI panel so text cards stay crisp
+          const cosA = Math.cos(ang);
+          const sinA = Math.sin(ang);
+          const uiAtten = (cosA < -0.35 && sinA < 0.2) ? 0.42 : 1.0;
+
+          const len = (78 + 78 * rayFlux) * (uiAtten < 1 ? 0.78 : 1.0) * scaleX;
+          const rayChroma = 0.5 + 0.5 * Math.sin(Math.PI * 2 * (chroma * 0.7 + rs.cOff));
+          const peakAlpha = (0.04 + 0.15 * rayFlux) * (0.72 + 0.45 * surge) * uiAtten;
+
+          const passes = [
+            { halfSpan: rs.w * 0.82, aMul: 0.38, core: false },
+            { halfSpan: rs.w * 0.34, aMul: 0.95, core: true }
+          ];
+          for (const pass of passes) {
+            const grad = gCtx.createRadialGradient(orbX, orbY, innerR * 0.6, orbX, orbY, len);
+            const colFn = pass.core ? mixCore : mixBeam;
+            const a = peakAlpha * pass.aMul;
+            grad.addColorStop(0, colFn(rayChroma, a * 0.92));
+            grad.addColorStop(0.32, colFn(rayChroma, a * 0.58));
+            grad.addColorStop(0.72, colFn(rayChroma, a * 0.18));
+            grad.addColorStop(1, colFn(rayChroma, 0));
+            gCtx.fillStyle = grad;
+            gCtx.beginPath();
+            gCtx.moveTo(orbX + Math.cos(ang - pass.halfSpan) * innerR, orbY + Math.sin(ang - pass.halfSpan) * innerR);
+            gCtx.arc(orbX, orbY, len, ang - pass.halfSpan, ang + pass.halfSpan);
+            gCtx.closePath();
+            gCtx.fill();
+          }
+        }
+
+        // Two expanding flowing energy ripples radiating outward behind the orb
+        for (let k = 0; k < 2; k++) {
+          const u = (timeSec * 0.23 + k * 0.5) % 1;
+          const fade = Math.sin(u * Math.PI);
+          if (fade <= 0.04) continue;
+          const rOuter = (20 + u * 135) * scaleX;
+          const bandW = (18 + u * 22) * scaleX;
+          const rInner = Math.max(2, rOuter - bandW);
+          const ripGrad = gCtx.createRadialGradient(orbX, orbY, rInner, orbX, orbY, rOuter);
+          const ripAlpha = Math.min(0.14, 0.13 * fade * (0.5 + 0.5 * surge));
+          const ripCol = k === 0 ? chroma : 1 - chroma;
+          ripGrad.addColorStop(0, mixBeam(ripCol, 0));
+          ripGrad.addColorStop(0.55, mixBeam(ripCol, ripAlpha));
+          ripGrad.addColorStop(0.8, mixCore(ripCol, ripAlpha * 0.72));
+          ripGrad.addColorStop(1, mixBeam(ripCol, 0));
+          gCtx.fillStyle = ripGrad;
+          gCtx.beginPath();
+          gCtx.arc(orbX, orbY, rOuter, 0, Math.PI * 2);
+          gCtx.fill();
+        }
+
+        // Back halves of 4 orbiting ribbons and 16 orbiting motes
+        drawOrbitRibbonPass(false);
+        drawOrbitMotesPass(false);
+        gCtx.restore();
+
+        // === PASS 2: ORB CORE & CORONA + FLOOR/BENCH GLOWS (unclipped) ===
+        const coronaR = (90 + 48 * surge) * scaleX;
+        const coronaGrad = gCtx.createRadialGradient(orbX, orbY, 0, orbX, orbY, coronaR);
+        coronaGrad.addColorStop(0, mixCore(chroma, 0.11 + 0.13 * surge));
+        coronaGrad.addColorStop(0.42, mixBeam(chroma, 0.08 + 0.10 * surge));
+        coronaGrad.addColorStop(1, mixBeam(chroma, 0));
+        gCtx.fillStyle = coronaGrad;
+        gCtx.beginPath();
+        gCtx.arc(orbX, orbY, coronaR, 0, Math.PI * 2);
+        gCtx.fill();
+
+        const coreR = (36 + 14 * surge) * scaleX;
+        const coreGrad = gCtx.createRadialGradient(orbX, orbY, 0, orbX, orbY, coreR);
+        coreGrad.addColorStop(0, mixCore(chroma, 0.16 + 0.18 * surge));
+        coreGrad.addColorStop(0.5, mixBeam(1 - chroma, 0.10 + 0.10 * surge));
+        coreGrad.addColorStop(1, mixBeam(chroma, 0));
+        gCtx.fillStyle = coreGrad;
+        gCtx.beginPath();
+        gCtx.arc(orbX, orbY, coreR, 0, Math.PI * 2);
+        gCtx.fill();
+
+        const runeX = (centerX + 48) * scaleX;
+        const runeY = 200 * scaleY;
+        const runeR = (68 + 26 * surge) * scaleX;
+        const runeGrad = gCtx.createRadialGradient(runeX, runeY, 0, runeX, runeY, runeR);
+        runeGrad.addColorStop(0, mixCore(chroma, 0.12 + 0.14 * surge));
+        runeGrad.addColorStop(0.5, mixBeam(chroma, 0.08 + 0.09 * surge));
+        runeGrad.addColorStop(1, mixBeam(chroma, 0));
+        gCtx.fillStyle = runeGrad;
+        gCtx.beginPath();
+        gCtx.arc(runeX, runeY, runeR, 0, Math.PI * 2);
+        gCtx.fill();
+
+        const glowBoost = 0.55 + 0.65 * surge;
         const glows = [
           { dx: -66, dy: 174, r: 28, col: '#9e6eff', ph: 0.0 },
           { dx: -28, dy: 162, r: 22, col: '#6ce6ff', ph: 1.4 },
@@ -321,18 +609,22 @@ export class SceneFx {
           { dx: 115, dy: 131, r: 25, col: '#7ee8ff', ph: 2.1 }
         ];
         for (const gl of glows) {
-          const p = 0.65 + 0.35 * Math.sin(timeSec * 1.6 + gl.ph);
+          const p = (0.65 + 0.35 * Math.sin(timeSec * 1.6 + gl.ph)) * glowBoost;
           const x = (centerX + gl.dx) * scaleX;
           const y = gl.dy * scaleY;
           const rad = gl.r * scaleX;
           const grad = gCtx.createRadialGradient(x, y, 0, x, y, rad);
-          grad.addColorStop(0, hexToRgba(gl.col, 0.2 * p));
+          grad.addColorStop(0, hexToRgba(gl.col, Math.min(0.45, 0.2 * p)));
           grad.addColorStop(1, hexToRgba(gl.col, 0));
           gCtx.fillStyle = grad;
           gCtx.beginPath();
           gCtx.arc(x, y, rad, 0, Math.PI * 2);
           gCtx.fill();
         }
+
+        // === PASS 3: IN FRONT OF THE ORB (unclipped, brighter & thicker for clear 3D depth) ===
+        drawOrbitRibbonPass(true);
+        drawOrbitMotesPass(true);
         gCtx.restore();
       } else if (stop.id === 'automation') {
         // Synchronized electric discharge glow in the two vertical crystal chambers
@@ -384,15 +676,15 @@ export class SceneFx {
   }
 
   _drawHeroEmbersAndFireflies(pCtx, centerX, extraImages, timeSec) {
-    // 1. Hand-painted 6-frame looping pixel-art campfire flame on the firewood bed (cx: +138, baseY: 197)
+    // 1. Hand-painted 6-frame looping painterly campfire flame on the firewood bed (cx: +138, baseY: 197)
     const cx = centerX + 138;
     const baseY = 197;
 
     // Warm pulsing coals along the charred log bed
     for (let dx = -7; dx <= 7; dx += 2) {
-      const glow = 0.5 + 0.5 * Math.sin(timeSec * 3.2 + dx * 0.9);
-      if (glow < 0.35) continue;
-      pCtx.fillStyle = glow > 0.72 ? '#ffbe55' : '#ff6b26';
+      const glow = 0.5 + 0.5 * Math.sin(timeSec * 3.1 + dx * 0.85);
+      if (glow < 0.32) continue;
+      pCtx.fillStyle = glow > 0.72 ? 'rgba(232, 168, 76, 0.88)' : 'rgba(176, 78, 34, 0.78)';
       pCtx.fillRect(cx + dx, baseY - 1 + (dx % 3 === 0 ? 0 : 1), 1, 1);
     }
 
@@ -401,7 +693,10 @@ export class SceneFx {
       const frameCount = 6;
       const cellW = Math.floor(fireSheet.width / frameCount);
       const cellH = fireSheet.height;
-      const frameIdx = Math.floor(timeSec * 7.5) % frameCount;
+      const frameIdx = Math.floor(timeSec * 6.5) % frameCount;
+      // Soft ambient hearth glow blended into log bed right behind the flame
+      pCtx.save();
+      pCtx.globalAlpha = 0.92;
       pCtx.drawImage(
         fireSheet,
         frameIdx * cellW,
@@ -409,28 +704,29 @@ export class SceneFx {
         cellW,
         cellH,
         Math.round(cx - cellW * 0.5),
-        baseY - (cellH - 2),
+        baseY - (cellH - 3),
         cellW,
         cellH
       );
+      pCtx.restore();
     }
 
-    // 2. Warm sparks rising directly from the upper campfire flame (not the bottom stones)
+    // 2. Muted amber sparks rising gently from the upper campfire flame
     for (let i = 0; i < this.heroEmbers.length; i++) {
       const em = this.heroEmbers[i];
       const life = (timeSec * em.sp + em.ph) % 1;
       const ex = Math.round(
-        centerX + 138 + em.ox + Math.sin(timeSec * 2.4 + em.ph * 8 + life * 4) * em.drift
+        centerX + 138 + em.ox + Math.sin(timeSec * 2.2 + em.ph * 8 + life * 4) * em.drift
       );
       const ey = Math.round(em.y0 - life * em.h);
-      const alpha = Math.sin(Math.min(1, life * 3) * Math.PI * 0.5) * (1 - life);
+      const alpha = Math.sin(Math.min(1, life * 3) * Math.PI * 0.5) * (1 - life) * 0.85;
       if (alpha < 0.08) continue;
-      if (life < 0.32) {
-        pCtx.fillStyle = `rgba(255, 242, 168, ${alpha.toFixed(2)})`;
+      if (life < 0.34) {
+        pCtx.fillStyle = `rgba(255, 232, 163, ${alpha.toFixed(2)})`;
       } else if (life < 0.68) {
-        pCtx.fillStyle = `rgba(255, 170, 59, ${alpha.toFixed(2)})`;
+        pCtx.fillStyle = `rgba(232, 155, 60, ${alpha.toFixed(2)})`;
       } else {
-        pCtx.fillStyle = `rgba(232, 90, 32, ${alpha.toFixed(2)})`;
+        pCtx.fillStyle = `rgba(184, 82, 36, ${alpha.toFixed(2)})`;
       }
       pCtx.fillRect(ex, ey, 1, 1);
     }
@@ -563,16 +859,57 @@ export class SceneFx {
   }
 
   _drawAiPotionsAndRunes(pCtx, centerX, img, timeSec) {
+    const chroma = 0.5 + 0.5 * Math.sin(timeSec * 0.58 + Math.sin(timeSec * 0.23) * 1.1);
+    const rawFlux =
+      0.46 +
+      0.26 * Math.sin(timeSec * 0.87) +
+      0.18 * Math.sin(timeSec * 1.63 + 1.4) +
+      0.12 * Math.sin(timeSec * 2.71 + 0.5);
+    const aiFlux = Math.max(0, Math.min(1, rawFlux));
+    const surge = aiFlux * aiFlux;
+
+    // Living internal swirling nebula currents strictly clipped inside the magic orb (r <= 22)
+    const orbCx = centerX + 51;
+    const orbCy = 106;
+    for (let s = 0; s < 3; s++) {
+      const baseRot = timeSec * (0.62 + s * 0.19) * (s % 2 === 0 ? 1 : -1) + s * 2.09;
+      for (let i = 0; i < 20; i++) {
+        const u = i / 19;
+        const r = 3 + u * 18;
+        const theta = baseRot + u * 2.35 + Math.sin(timeSec * 1.4 + u * 4.2 + s * 1.8) * 0.42;
+        const ox = Math.cos(theta) * r;
+        const oy = Math.sin(theta) * r * 0.92;
+        if (ox * ox + oy * oy > 22 * 22) continue;
+        const px = Math.round(orbCx + ox);
+        const py = Math.round(orbCy + oy);
+        const beadFade = Math.sin(u * Math.PI);
+        const alpha = Math.min(0.88, (0.24 + 0.52 * surge) * beadFade);
+        if (alpha < 0.08) continue;
+        if (s === 0 || (i % 5 === 0 && surge > 0.4)) {
+          pCtx.fillStyle = `rgba(240, 232, 255, ${alpha.toFixed(2)})`;
+        } else if (s === 1) {
+          pCtx.fillStyle = `rgba(116, 236, 255, ${alpha.toFixed(2)})`;
+        } else {
+          pCtx.fillStyle = `rgba(188, 128, 255, ${alpha.toFixed(2)})`;
+        }
+        pCtx.fillRect(px, py, 1, 1);
+      }
+    }
+
     const cache = this._ensureAiCache(img);
     if (cache) {
-      // Gentle glowing waves across floor rune inlay
+      const runeR = Math.round(166 + (112 - 166) * chroma);
+      const runeG = Math.round(126 + (232 - 126) * chroma);
+      const runeB = 255;
+
+      // Gentle glowing waves across floor rune inlay synchronized with the magic orb flux
       for (const pt of cache.floorRunes) {
         const wave = 0.5 + 0.5 * Math.sin(timeSec * 1.8 - pt.phase);
-        if (wave < 0.38) continue;
-        const a = ((wave - 0.38) / 0.62) * 0.62;
+        if (wave < 0.36) continue;
+        const a = Math.min(0.94, ((wave - 0.36) / 0.64) * 0.64 * (0.52 + 0.68 * surge));
         pCtx.fillStyle = wave > 0.86
           ? `rgba(235, 222, 255, ${a.toFixed(2)})`
-          : `rgba(166, 126, 255, ${a.toFixed(2)})`;
+          : `rgba(${runeR}, ${runeG}, ${runeB}, ${a.toFixed(2)})`;
         pCtx.fillRect(centerX + pt.dx, pt.y, 1, 1);
       }
 
@@ -743,45 +1080,80 @@ export class SceneFx {
   }
 
   _drawHardwareFurnaceFire(pCtx, centerX, timeSec) {
-    // Strictly clipped inside stone furnace arch opening: center dx=+77, baseY=170, rx=14, ry=19
+    // Organic painterly flame tongues strictly clipped inside the stone furnace arch:
+    // center dx=+77, baseY=170, rx=14, ry=19. Uses muted ochre/amber/cream tones matching scene-hardware.png.
     const cx = centerX + 77;
     const baseY = 170;
     const rx = 14;
     const ry = 19;
 
-    // Low flickering fire columns shaped to fit inside the semicircular arch
-    for (let dx = -12; dx <= 12; dx++) {
-      const archMaxH = Math.floor(ry * Math.sqrt(Math.max(0, 1 - (dx / rx) * (dx / rx))));
-      if (archMaxH < 3) continue;
-      const colWave = 0.5 + 0.5 * Math.sin(timeSec * 7.5 + dx * 0.65) * Math.cos(timeSec * 4.2 - dx * 0.4);
-      const maxFlame = Math.min(archMaxH - 2, Math.round(4 + colWave * (archMaxH * 0.58)));
+    // 1. Soft pulsing ember bed along the base of the painted furnace grate
+    for (let dx = -11; dx <= 11; dx++) {
+      const wave = 0.5 + 0.5 * Math.sin(timeSec * 3.4 + dx * 0.55) * Math.cos(timeSec * 2.1 - dx * 0.3);
+      const alpha = 0.28 + 0.42 * wave * (1 - Math.abs(dx) / 13);
+      pCtx.fillStyle = wave > 0.66
+        ? `rgba(246, 206, 122, ${alpha.toFixed(2)})`
+        : `rgba(196, 102, 42, ${alpha.toFixed(2)})`;
+      pCtx.fillRect(cx + dx, baseY - 1, 1, 2);
+    }
 
-      for (let h = 0; h < maxFlame; h++) {
-        const y = baseY - h;
-        const u = h / Math.max(1, maxFlame);
-        if (u > 0.75 && Math.sin(timeSec * 14 + dx + h) < 0) continue;
-        if (u < 0.32 && Math.abs(dx) < 8) {
-          pCtx.fillStyle = '#fff0a6';
-        } else if (u < 0.65) {
-          pCtx.fillStyle = '#ff9a2e';
-        } else {
-          pCtx.fillStyle = '#e04819';
+    // 2. Five overlapping organic tapered flame tongues swaying naturally
+    const tongues = [
+      { ox: -7.5, w: 3.4, h: 7.5, sp: 4.1, ph: 0.4 },
+      { ox: -3.2, w: 4.2, h: 10.5, sp: 4.8, ph: 1.7 },
+      { ox: 0.4, w: 4.8, h: 12.2, sp: 3.9, ph: 3.1 },
+      { ox: 4.2, w: 3.9, h: 9.8, sp: 4.6, ph: 4.5 },
+      { ox: 7.8, w: 3.1, h: 6.8, sp: 4.3, ph: 2.2 }
+    ];
+
+    pCtx.save();
+    pCtx.beginPath();
+    pCtx.ellipse(cx, baseY + 1, rx - 1, ry - 1, 0, Math.PI, Math.PI * 2);
+    pCtx.closePath();
+    pCtx.clip();
+
+    for (const tg of tongues) {
+      const swayAmp = 1.4;
+      const heightPulse = 0.8 + 0.24 * Math.sin(timeSec * tg.sp + tg.ph) * Math.cos(timeSec * 2.3 + tg.ph * 0.7);
+      const maxH = tg.h * heightPulse;
+
+      for (let h = 0; h < maxH; h++) {
+        const u = h / Math.max(1, maxH); // 0 = base, 1 = tip
+        const sway = Math.sin(timeSec * (tg.sp * 1.15) - u * 3.1 + tg.ph) * swayAmp * u;
+        const halfW = tg.w * (1 - u * 0.86) * (0.85 + 0.15 * Math.cos(u * Math.PI * 1.5));
+        const y = Math.round(baseY - h);
+        const x0 = Math.round(cx + tg.ox + sway - halfW);
+        const x1 = Math.round(cx + tg.ox + sway + halfW);
+
+        for (let x = x0; x <= x1; x++) {
+          const edge = Math.abs(x - (cx + tg.ox + sway)) / Math.max(0.5, halfW);
+          const fade = (1 - u * 0.75) * (1 - edge * 0.45);
+          if (fade < 0.16) continue;
+          if (u < 0.34 && edge < 0.58) {
+            pCtx.fillStyle = `rgba(255, 232, 168, ${(0.55 * fade).toFixed(2)})`;
+          } else if (u < 0.68) {
+            pCtx.fillStyle = `rgba(226, 146, 56, ${(0.48 * fade).toFixed(2)})`;
+          } else {
+            pCtx.fillStyle = `rgba(174, 78, 36, ${(0.42 * fade).toFixed(2)})`;
+          }
+          pCtx.fillRect(x, y, 1, 1);
         }
-        pCtx.fillRect(cx + dx, y, 1, 1);
       }
     }
 
-    // 4 tiny warm embers rising strictly within the upper arch interior
+    // 3. Soft flickering warm embers drifting inside the upper arch
     for (const em of this.forgeEmbers) {
-      const life = (timeSec * 0.72 + em.ph) % 1;
-      const ex = Math.round(cx + em.ox + Math.sin(timeSec * 4 + em.ph * 6) * 1.5);
-      const ey = Math.round(baseY - 5 - life * 12);
-      const maxHHere = ry * Math.sqrt(Math.max(0, 1 - ((ex - cx) / rx) ** 2));
-      if (baseY - ey < maxHHere - 1) {
-        pCtx.fillStyle = life < 0.5 ? '#ffd468' : '#ff7b29';
-        pCtx.fillRect(ex, ey, 1, 1);
-      }
+      const life = (timeSec * 0.62 + em.ph) % 1;
+      const ex = Math.round(cx + em.ox + Math.sin(timeSec * 3.2 + em.ph * 6) * 1.8);
+      const ey = Math.round(baseY - 4 - life * 13);
+      const alpha = Math.sin(life * Math.PI) * 0.82;
+      if (alpha < 0.1) continue;
+      pCtx.fillStyle = life < 0.5
+        ? `rgba(252, 214, 126, ${alpha.toFixed(2)})`
+        : `rgba(208, 108, 48, ${alpha.toFixed(2)})`;
+      pCtx.fillRect(ex, ey, 1, 1);
     }
+    pCtx.restore();
   }
 
   _drawHardwareAnvilHammer(pCtx, centerX, timeSec) {

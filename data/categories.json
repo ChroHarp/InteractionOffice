@@ -78,7 +78,7 @@
     "name": "互動教具與遊戲",
     "objectName": "遊戲展示櫃／桌遊桌",
     "icon": "🕹️",
-    "count": 11,
+    "count": 12,
     "accentColor": "#ff8078",
     "tagline": "課堂互動教具、SEL 簡報與幾何桌遊",
     "aabb": {
@@ -152,7 +152,7 @@
     "name": "數學與研究工具",
     "objectName": "黑板／幾何模型區",
     "icon": "📐",
-    "count": 11,
+    "count": 13,
     "accentColor": "#8cf0ff",
     "tagline": "數學動畫、LaTeX 排版與動態幾何探究",
     "aabb": {
@@ -226,7 +226,7 @@
     "name": "班級系統",
     "objectName": "班級公佈欄／書櫃",
     "icon": "🏫",
-    "count": 8,
+    "count": 10,
     "accentColor": "#63a682",
     "tagline": "平興數資官網、圖書系統與獲獎紀錄",
     "aabb": {
@@ -300,7 +300,7 @@
     "name": "AI 教學與備課",
     "objectName": "備課工作站／麥克風",
     "icon": "🤖",
-    "count": 5,
+    "count": 8,
     "accentColor": "#c49eff",
     "tagline": "AI 備課工作坊、素養雷達與智慧小車",
     "aabb": {
@@ -362,7 +362,7 @@
     "name": "自動化與開發工具",
     "objectName": "工具架／伺服器主機",
     "icon": "⚙️",
-    "count": 4,
+    "count": 5,
     "accentColor": "#3aa3bf",
     "tagline": "LINE Webhook、語音合成與自動化管線",
     "aabb": {
@@ -448,7 +448,7 @@
     "name": "硬體與 3D 設計",
     "objectName": "3D 列印機／創客角",
     "icon": "🛠️",
-    "count": 1,
+    "count": 3,
     "accentColor": "#de9128",
     "tagline": "Fusion 360 Voronoi 外掛與創客製造",
     "aabb": {

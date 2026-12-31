@@ -2,11 +2,12 @@
   "name": "interaction-office",
   "version": "0.1.0",
   "private": true,
-  "description": "HD-2D 沉浸式互動辦公室（InteractionOffice）— 42 項公開教學、研究與行政工具展示入口",
+  "description": "HD-2D 沉浸式互動辦公室（InteractionOffice）— 53 項公開教學、研究與行政工具展示入口",
   "scripts": {
     "sync:vendor": "node scripts/sync-vendor.js",
     "bake": "node scripts/bake-office.js",
     "bake:hd": "node scripts/bake-hd-objects.js",
+    "build:maps": "python scripts/generate-hd2d-maps.py",
     "dev": "node scripts/dev-server.js"
   },
   "dependencies": {

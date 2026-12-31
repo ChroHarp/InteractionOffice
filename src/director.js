@@ -1,5 +1,6 @@
 import {
   RING_LEN,
+  STOP_SPACING,
   STOPS,
   getStopById,
   ringDelta,
@@ -10,6 +11,10 @@ export const LAP_SCROLL_PX = 12000;
 
 function easeOutCubic(t) {
   return 1 - Math.pow(1 - t, 3);
+}
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
 export class Director {
@@ -29,11 +34,15 @@ export class Director {
     this.isWalking = false;
     this.walkDist = 0;
 
-    this.mode = 'NORMAL'; // 'NORMAL' | 'CAMERA_WARP' | 'CHARACTER_ENTER'
+    this.mode = 'NORMAL'; // 'NORMAL' | 'CAMERA_WARP' | 'FADE_WARP' | 'CHARACTER_ENTER'
     this.warpStartX = first.x;
     this.warpTargetX = first.x;
     this.warpElapsed = 0;
-    this.warpDuration = 0.46;
+    this.warpDuration = 0.62;
+    this.warpFade = 0;
+    this._fadePhase = 'OUT'; // 'OUT' | 'IN'
+    this._fadeOutDur = 0.16;
+    this._fadeInDur = 0.22;
     this.warpEntryFromLeft = true;
     this.charEnterTargetX = this.charX;
     this.warpStop = first;
@@ -179,6 +188,7 @@ export class Director {
 
     if (Math.abs(delta) < 18) {
       this.cameraX = targetX;
+      this.warpFade = 0;
       this.mode = 'CHARACTER_ENTER';
       this.charX = targetX + (this.warpEntryFromLeft ? -halfW - 36 : halfW + 36);
       this.charEnterTargetX = targetX + stop.standOffsetX;
@@ -186,10 +196,23 @@ export class Director {
       return;
     }
 
-    this.mode = 'CAMERA_WARP';
-    this.charX = targetX + (this.warpEntryFromLeft ? -halfW - 38 : halfW + 38);
+    if (Math.abs(delta) <= STOP_SPACING * 1.15) {
+      // Adjacent room: smooth ease-in-out glide across the single connecting bridge
+      this.mode = 'CAMERA_WARP';
+      this.warpDuration = 0.62;
+      this.warpFade = 0;
+      this.charX = targetX + (this.warpEntryFromLeft ? -halfW - 38 : halfW + 38);
+      this.charEnterTargetX = targetX + stop.standOffsetX;
+      this.charFacing = this.charEnterTargetX >= this.charX ? 1 : -1;
+      this.isWalking = false;
+      return;
+    }
+
+    // Distant room (>=2 stops away): cinematic twilight veil transition without strobing intermediate rooms
+    this.mode = 'FADE_WARP';
+    this._fadePhase = 'OUT';
+    this.warpElapsed = 0;
     this.charEnterTargetX = targetX + stop.standOffsetX;
-    this.charFacing = this.charEnterTargetX >= this.charX ? 1 : -1;
     this.isWalking = false;
   }
 
@@ -230,10 +253,51 @@ export class Director {
       }
     }
 
-    if (this.mode === 'CAMERA_WARP') {
+    if (this.mode === 'FADE_WARP') {
+      if (this._fadePhase === 'OUT') {
+        this.warpElapsed += safeDt;
+        const t = Math.min(1, this.warpElapsed / this._fadeOutDur);
+        this.warpFade = t * t * (3 - 2 * t);
+        this.isWalking = false;
+
+        if (t >= 1) {
+          this.cameraX = this.warpTargetX;
+          this.targetScrollCamX = this.warpTargetX;
+          this.charX = this.warpTargetX + (this.warpEntryFromLeft ? -this.virtualW * 0.5 - 32 : this.virtualW * 0.5 + 32);
+          this.charEnterTargetX = this.warpTargetX + this.warpStop.standOffsetX;
+          this.charFacing = this.charEnterTargetX >= this.charX ? 1 : -1;
+          this._fadePhase = 'IN';
+          this.warpElapsed = 0;
+        }
+      } else {
+        this.warpElapsed += safeDt;
+        const t = Math.min(1, this.warpElapsed / this._fadeInDur);
+        this.warpFade = 1 - (t * t * (3 - 2 * t));
+
+        const diff = this.charEnterTargetX - this.charX;
+        const enterSpeed = 196;
+        if (Math.abs(diff) <= enterSpeed * safeDt + 1.5) {
+          this.charX = this.charEnterTargetX;
+          this.charFacing = 1;
+          this.isWalking = false;
+        } else {
+          const step = Math.sign(diff) * enterSpeed * safeDt;
+          this.charX += step;
+          this.charFacing = Math.sign(diff);
+          this.isWalking = true;
+          this.walkDist += Math.abs(step);
+        }
+
+        if (t >= 1) {
+          this.warpFade = 0;
+          this.mode = 'CHARACTER_ENTER';
+        }
+      }
+    } else if (this.mode === 'CAMERA_WARP') {
+      this.warpFade = Math.max(0, this.warpFade - safeDt * 6);
       this.warpElapsed += safeDt;
       const t = Math.min(1, this.warpElapsed / this.warpDuration);
-      const eased = easeOutCubic(t);
+      const eased = easeInOutCubic(t);
       this.cameraX = this.warpStartX + (this.warpTargetX - this.warpStartX) * eased;
       this.isWalking = false;
 
@@ -241,6 +305,7 @@ export class Director {
         this.mode = 'CHARACTER_ENTER';
       }
     } else if (this.mode === 'CHARACTER_ENTER') {
+      this.warpFade = Math.max(0, this.warpFade - safeDt * 6);
       this.cameraX += (this.warpTargetX - this.cameraX) * Math.min(1, safeDt * 14);
 
       const diff = this.charEnterTargetX - this.charX;
@@ -259,6 +324,7 @@ export class Director {
         this.walkDist += Math.abs(step);
       }
     } else {
+      this.warpFade = Math.max(0, this.warpFade - safeDt * 6);
       const prevCam = this.cameraX;
       this.cameraX += (this.targetScrollCamX - this.cameraX) * Math.min(1, safeDt * 9);
       const camDelta = this.cameraX - prevCam;
@@ -290,7 +356,10 @@ export class Director {
 
     let targetShade = 0;
     let nextStopId = null;
-    if (this.mode !== 'CAMERA_WARP') {
+    if (this.mode === 'FADE_WARP' && this._fadePhase === 'IN') {
+      targetShade = 1;
+      nextStopId = nearest.id;
+    } else if (this.mode !== 'CAMERA_WARP' && this.mode !== 'FADE_WARP') {
       if (distToStop <= 145) {
         targetShade = 1;
       } else if (distToStop >= 245) {

@@ -9,7 +9,7 @@ export const STOPS = [
     kind: 'hero',
     name: '星火石門',
     sceneLabel: '環狀遺跡入口',
-    tagline: '奇幻遺跡環廊・42 項教學與研究工具起點',
+    tagline: '奇幻遺跡環廊・53 項教學與研究工具起點',
     x: STOP_SPACING * 0,
     scene: './assets/ruins/scene-hero.png',
     standOffsetX: -108,
@@ -157,6 +157,83 @@ export const STOPS = [
 ];
 
 export const RING_LEN = STOPS.length * STOP_SPACING;
+
+// Interleaved 8-gap ring bridges: stone colonnade on gaps 2, 4, 6; unique anchor-matched forest bridges on 0, 1, 3, 5, 7
+export const GAP_BRIDGES = [
+  {
+    id: 'bridge-00-01',
+    x: STOP_SPACING * 0 + STOP_SPACING * 0.5,
+    src: './assets/ruins/bridge-00-01.png',
+    normal: './assets/ruins/maps/bridge-00-01-normal.png',
+    mat: './assets/ruins/maps/bridge-00-01-mat.png',
+    lanterns: []
+  },
+  {
+    id: 'bridge-01-02',
+    x: STOP_SPACING * 1 + STOP_SPACING * 0.5,
+    src: './assets/ruins/bridge-01-02.png',
+    normal: './assets/ruins/maps/bridge-01-02-normal.png',
+    mat: './assets/ruins/maps/bridge-01-02-mat.png',
+    lanterns: []
+  },
+  {
+    id: 'corridor-ruins-2',
+    x: STOP_SPACING * 2 + STOP_SPACING * 0.5,
+    src: './assets/ruins/corridor-ruins.png',
+    normal: './assets/ruins/maps/corridor-ruins-normal.png',
+    mat: './assets/ruins/maps/corridor-ruins-mat.png',
+    lanterns: [
+      { dx: -123, dy: 148, radius: 48, color: '#ffbe63' },
+      { dx: 120, dy: 148, radius: 48, color: '#ffbe63' }
+    ]
+  },
+  {
+    id: 'bridge-03-04',
+    x: STOP_SPACING * 3 + STOP_SPACING * 0.5,
+    src: './assets/ruins/bridge-03-04.png',
+    normal: './assets/ruins/maps/bridge-03-04-normal.png',
+    mat: './assets/ruins/maps/bridge-03-04-mat.png',
+    lanterns: []
+  },
+  {
+    id: 'corridor-ruins-4',
+    x: STOP_SPACING * 4 + STOP_SPACING * 0.5,
+    src: './assets/ruins/corridor-ruins.png',
+    normal: './assets/ruins/maps/corridor-ruins-normal.png',
+    mat: './assets/ruins/maps/corridor-ruins-mat.png',
+    lanterns: [
+      { dx: -123, dy: 148, radius: 48, color: '#ffbe63' },
+      { dx: 120, dy: 148, radius: 48, color: '#ffbe63' }
+    ]
+  },
+  {
+    id: 'bridge-05-06',
+    x: STOP_SPACING * 5 + STOP_SPACING * 0.5,
+    src: './assets/ruins/bridge-05-06.png',
+    normal: './assets/ruins/maps/bridge-05-06-normal.png',
+    mat: './assets/ruins/maps/bridge-05-06-mat.png',
+    lanterns: []
+  },
+  {
+    id: 'corridor-ruins-6',
+    x: STOP_SPACING * 6 + STOP_SPACING * 0.5,
+    src: './assets/ruins/corridor-ruins.png',
+    normal: './assets/ruins/maps/corridor-ruins-normal.png',
+    mat: './assets/ruins/maps/corridor-ruins-mat.png',
+    lanterns: [
+      { dx: -123, dy: 148, radius: 48, color: '#ffbe63' },
+      { dx: 120, dy: 148, radius: 48, color: '#ffbe63' }
+    ]
+  },
+  {
+    id: 'bridge-07-00',
+    x: STOP_SPACING * 7 + STOP_SPACING * 0.5,
+    src: './assets/ruins/bridge-07-00.png',
+    normal: './assets/ruins/maps/bridge-07-00-normal.png',
+    mat: './assets/ruins/maps/bridge-07-00-mat.png',
+    lanterns: []
+  }
+];
 
 export function wrapX(x) {
   return ((x % RING_LEN) + RING_LEN) % RING_LEN;

@@ -87,8 +87,8 @@ body.is-list-view .nav-hint {
     rgba(7, 9, 19, 0.36) 66%,
     rgba(5, 7, 15, 0.6) 100%
   );
-  opacity: calc(var(--shade, 0) * 0.68);
-  transition: opacity 0.18s linear;
+  opacity: 0;
+  will-change: opacity;
 }
 
 .scroll-track {
@@ -209,17 +209,23 @@ body.is-list-view .nav-hint {
   z-index: 8;
   pointer-events: none;
   padding: 60px max(24px, 3.2vw) 104px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
+  display: grid;
+  align-items: start;
+  justify-items: start;
 }
 
 .stop-panel {
+  grid-area: 1 / 1;
   position: relative;
   pointer-events: auto;
-  opacity: var(--shade, 0);
-  transform: translateY(calc((1 - var(--shade, 0)) * 10px));
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0;
+  contain: layout style paint;
+  will-change: opacity, transform;
+}
+
+.stop-panel.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .stop-panel[hidden] {
@@ -228,14 +234,12 @@ body.is-list-view .nav-hint {
 
 .stop-panel.is-hero,
 .stop-panel.is-category {
-  background: linear-gradient(165deg, var(--stone-bg-top) 0%, var(--stone-bg-bot) 100%);
-  backdrop-filter: blur(7px);
-  -webkit-backdrop-filter: blur(7px);
+  background: linear-gradient(165deg, rgba(12, 16, 28, 0.84) 0%, rgba(7, 10, 19, 0.90) 100%);
   border: 1px solid var(--border-brass);
   box-shadow:
     inset 0 0 0 1px var(--border-brass-soft),
     0 0 0 2px var(--border-outer),
-    0 22px 54px rgba(0, 0, 0, 0.56);
+    0 14px 32px rgba(0, 0, 0, 0.52);
 }
 
 .stop-panel.is-hero::before,

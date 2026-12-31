@@ -5,9 +5,10 @@ import { STOPS } from './world-config.js';
 const els = {
   pixelCanvas: document.getElementById('pixel-stage'),
   postCanvas: document.getElementById('post-stage'),
+  stageShade: document.getElementById('stage-shade'),
   scrollTrack: document.getElementById('scroll-track'),
   brandHomeBtn: document.getElementById('brand-home-btn'),
-  stopPanel: document.getElementById('stop-panel'),
+  stopOverlay: document.getElementById('stop-overlay'),
   quickDock: document.getElementById('quick-dock'),
   dockToggleBtn: document.getElementById('dock-toggle-btn'),
   listView: document.getElementById('list-view'),
@@ -29,7 +30,10 @@ const state = {
   catById: new Map(),
   projectsByCat: new Map(),
   currentRenderedStopId: null,
+  activePanelStopId: null,
   currentHighlightedDockId: null,
+  panelElsByStopId: new Map(),
+  lastRenderedShade: -1,
   isListView: false,
   renderer: null,
   director: null
@@ -134,44 +138,41 @@ function createProjectCardEl(proj) {
   return btn;
 }
 
-function renderStopPanel(stop) {
-  const panel = els.stopPanel;
-  if (!stop) {
-    state.currentRenderedStopId = null;
-    return;
-  }
-
-  state.currentRenderedStopId = stop.id;
-  panel.style.setProperty('--stop-accent', stop.accentColor || '#e3b366');
-  panel.className = 'stop-panel';
+function buildStopPanelEl(stop) {
+  const panelEl = document.createElement('section');
+  panelEl.className = stop.id === 'hero'
+    ? 'stop-panel is-hero is-hidden'
+    : 'stop-panel is-category is-hidden';
+  panelEl.dataset.stopId = stop.id;
+  panelEl.style.setProperty('--stop-accent', stop.accentColor || '#e3b366');
+  panelEl.style.opacity = '0';
+  panelEl.style.transform = 'translate3d(0, 10px, 0)';
 
   if (stop.id === 'hero') {
-    panel.classList.add('is-hero');
-    panel.innerHTML = `
+    panelEl.innerHTML = `
       <p class="stop-eyebrow">00 · ARCANE RUINS RING</p>
       <h1 class="stop-title">InteractionOffice｜奇幻遺跡環廊</h1>
       <p class="stop-tagline">
-        收錄 7 大主題遺跡區、共 42 項教學、研究與行政數位工具。往下捲動或按方向鍵沿著環狀遺跡漫步，走過 07 區後可無縫繞回起點。
+        收錄 ${state.categories.length} 大主題遺跡區、共 ${state.projects.length} 項教學、研究與行政數位工具。往下捲動或按方向鍵沿著環狀遺跡漫步，走過 07 區後可無縫繞回起點。
       </p>
       <div class="stop-engraved-rule" aria-hidden="true"></div>
-      <button id="hero-start-btn" type="button" class="hero-cue">
+      <button type="button" class="hero-cue">
         <span>往下捲動或按 → 開始探索</span>
         <span aria-hidden="true">→</span>
       </button>
     `;
-    const btn = panel.querySelector('#hero-start-btn');
+    const btn = panelEl.querySelector('.hero-cue');
     if (btn) {
       btn.addEventListener('click', () => state.director.warpToStop('admin'));
     }
-    return;
+    return { panelEl, scrollEl: null };
   }
 
   // Category stop (01..07): 2-column scrollable grid showing all items
-  panel.classList.add('is-category');
   const cat = state.catById.get(stop.id);
   const allItems = state.projectsByCat.get(stop.id) || [];
 
-  panel.innerHTML = `
+  panelEl.innerHTML = `
     <div class="stop-head-row">
       <div>
         <p class="stop-eyebrow">
@@ -191,30 +192,64 @@ function renderStopPanel(stop) {
       }
     </div>
     <div class="stop-engraved-rule" aria-hidden="true"></div>
-    <div class="stop-grid-scroll" id="stop-grid-scroll">
-      <div class="stop-grid" id="stop-grid"></div>
+    <div class="stop-grid-scroll">
+      <div class="stop-grid"></div>
     </div>
   `;
 
-  const grid = panel.querySelector('#stop-grid');
+  const scrollEl = panelEl.querySelector('.stop-grid-scroll');
+  const grid = panelEl.querySelector('.stop-grid');
   for (const proj of allItems) {
     grid.appendChild(createProjectCardEl(proj));
   }
-}
 
-function setupPanelHoverWheel() {
-  els.stopPanel.addEventListener(
+  panelEl.addEventListener(
     'wheel',
     e => {
-      const scrollEl = els.stopPanel.querySelector('#stop-grid-scroll');
-      if (!scrollEl) return;
-      if (scrollEl.scrollHeight <= scrollEl.clientHeight + 1) return;
+      if (!scrollEl || scrollEl.scrollHeight <= scrollEl.clientHeight + 1) return;
       scrollEl.scrollTop += e.deltaY;
       e.preventDefault();
       e.stopPropagation();
     },
     { passive: false }
   );
+
+  return { panelEl, scrollEl };
+}
+
+function prebuildStopPanels() {
+  state.panelElsByStopId.clear();
+  const mounted = [];
+  for (const stop of STOPS) {
+    const entry = buildStopPanelEl(stop);
+    state.panelElsByStopId.set(stop.id, entry);
+    mounted.push(entry.panelEl);
+  }
+  els.stopOverlay.replaceChildren(...mounted);
+}
+
+function renderStopPanel(stop) {
+  if (!stop) {
+    state.currentRenderedStopId = null;
+    return;
+  }
+  if (state.currentRenderedStopId === stop.id) return;
+  if (!state.panelElsByStopId.has(stop.id)) return;
+
+  if (state.activePanelStopId && state.activePanelStopId !== stop.id) {
+    const prev = state.panelElsByStopId.get(state.activePanelStopId);
+    if (prev) {
+      prev.panelEl.style.opacity = '0';
+      prev.panelEl.classList.add('is-hidden');
+      if (prev.scrollEl && prev.scrollEl.scrollTop !== 0) {
+        prev.scrollEl.scrollTop = 0;
+      }
+    }
+  }
+
+  state.currentRenderedStopId = stop.id;
+  state.activePanelStopId = stop.id;
+  state.lastRenderedShade = -1;
 }
 
 function buildQuickDock() {
@@ -337,7 +372,6 @@ function setListView(active) {
 
 async function init() {
   setupDialogLightDismissFallback(els.dialog);
-  setupPanelHoverWheel();
 
   const [catRes, projRes] = await Promise.all([
     fetch('./data/categories.json'),
@@ -370,6 +404,7 @@ async function init() {
   state.director.setVirtualWidth(state.renderer.virtualW);
 
   buildQuickDock();
+  prebuildStopPanels();
   renderStopPanel(STOPS[0]);
   updateActiveDock(STOPS[0].id);
 
@@ -403,10 +438,25 @@ async function init() {
 
     if (!state.isListView) {
       state.director.update(dt);
-      document.documentElement.style.setProperty('--shade', state.director.shade.toFixed(3));
-      const shouldHidePanel = !state.director.activeStopId || state.director.shade < 0.03;
-      if (els.stopPanel.hidden !== shouldHidePanel) {
-        els.stopPanel.hidden = shouldHidePanel;
+      const shade = state.director.shade;
+      const activeEntry = state.activePanelStopId
+        ? state.panelElsByStopId.get(state.activePanelStopId)
+        : null;
+      const shouldHidePanel = shade < 0.015;
+
+      if (Math.abs(shade - state.lastRenderedShade) > 0.001) {
+        state.lastRenderedShade = shade;
+        els.stageShade.style.opacity = (shade * 0.68).toFixed(3);
+        if (activeEntry) {
+          activeEntry.panelEl.style.opacity = shade.toFixed(3);
+          activeEntry.panelEl.style.transform = `translate3d(0, ${((1 - shade) * 10).toFixed(2)}px, 0)`;
+        }
+      }
+      if (activeEntry) {
+        activeEntry.panelEl.classList.toggle('is-hidden', shouldHidePanel);
+        if (shouldHidePanel && activeEntry.scrollEl && activeEntry.scrollEl.scrollTop !== 0) {
+          activeEntry.scrollEl.scrollTop = 0;
+        }
       }
       if (state.director.nearestStop) {
         updateActiveDock(state.director.nearestStop.id);

@@ -15,7 +15,13 @@
     ],
     "liveUrl": "https://tsrs-prototype.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/TSRS-prototype",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81d28610c84ce7310609"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81d28610c84ce7310609",
+    "starterPrompts": [
+      {
+        "title": "把研究論壇資料做成活動網站",
+        "prompt": "我想把研究論壇資料做成活動網站。第一輪請先問我主要訪客和最常被詢問的事，請我提供核定議程、活動簡章、可公開摘要及識別圖，等我回覆再動手。\n讀完資料後，整理場次、時間、地點和來源，標出衝突，與我討論先按時段或研究主題導覽。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，以手機優先的 HTML 試做首頁和一場發表詳情，議程另存資料表供日後更新，未核定內容留待確認。請附上開啟與修改方式，帶我做以下測試。\n請同事用手機從首頁找到指定發表的時間和地點，修改一筆議程後複查各頁是否一致。"
+      }
+    ]
   },
   {
     "id": "meeting-assist",
@@ -33,7 +39,13 @@
     ],
     "liveUrl": "https://meeting-assist.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/Meeting-Assist",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d817683cdf7f97930c303"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d817683cdf7f97930c303",
+    "starterPrompts": [
+      {
+        "title": "讓 AI 協助整理會議紀錄",
+        "prompt": "我想讓 AI 協助整理會議紀錄。第一輪請先問我紀錄格式、審核方式及資料使用限制，請我提供去識別逐字稿和一份空白範本，等我回覆再動手。\n讀完資料後，區分提案、已確認決議與待查事項，附原文位置，和我討論哪些欄位需要人工確認。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先做一段可編輯的網頁預覽，保留原文對照。若串接 API，先規劃用量上限及超額停止方式。請附上開啟與修改方式，帶我做以下測試。\n放入一句尚未表決的建議，確認不會被列為決議，沒有指派的人員與期限應留空。"
+      }
+    ]
   },
   {
     "id": "card-back-review",
@@ -50,7 +62,13 @@
     ],
     "liveUrl": "https://card-back-review.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8143a64be305667ec313"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8143a64be305667ec313",
+    "starterPrompts": [
+      {
+        "title": "製作卡牌印前校對頁",
+        "prompt": "我想製作卡牌印前校對頁。第一輪請先問我卡片尺寸、雙面列印的翻紙方向，並請我提供一頁正反面樣稿與卡號表，等我回覆再動手。\n讀完資料後，請畫出翻紙後四角卡號的對應，和我確認哪些卡共用背面。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 HTML 排一張實尺寸試印頁，另做有卡號的校樣 PDF 和可按主題查閱的縮圖頁。請附上開啟與修改方式，帶我做以下測試。\n用普通紙原尺寸雙面試印，迎光核對四角與裁切線，若錯位請分辨是排列或印表機偏移。"
+      }
+    ]
   },
   {
     "id": "star-explorer-sel",
@@ -67,7 +85,13 @@
     ],
     "liveUrl": "https://frolicking-mooncake-590d46.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8185a240d02e861cf598"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8185a240d02e861cf598",
+    "starterPrompts": [
+      {
+        "title": "把智慧小車營隊做成任務簡報",
+        "prompt": "我想把智慧小車營隊做成任務簡報。第一輪請先問我活動時間、每組人數、想觀察的合作行為，並請我提供場地圖、小車能力和學生手冊，等我回覆再動手。\n讀完資料後，找出一個需要同伴溝通才能完成的任務，讓我選擇如何分配線索與角色。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，依手冊試做一關 HTML 簡報，由老師控制任務揭示、計時和事後討論，投影時保留大字與路線圖。請附上開啟與修改方式，帶我做以下測試。\n讓兩位同事分別扮演駕駛和引導員，確認各自知道要說什麼、何時交換角色，才擴充其他關卡。"
+      }
+    ]
   },
   {
     "id": "npc-chatbot",
@@ -86,7 +110,13 @@
     ],
     "liveUrl": "https://npc-chatbot.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/npc-chatbot",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d813e8db9e3e163680f32"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d813e8db9e3e163680f32",
+    "starterPrompts": [
+      {
+        "title": "為探究課設計可對話的 NPC",
+        "prompt": "我想為探究課設計可對話的 NPC。第一輪請先問我學生要解開的問題和角色身分，請我提供背景資料、線索和不能直接透露的答案，等我回覆再動手。\n讀完資料後，把角色知道、可以提示、必須保留的資訊分開，與我討論學生問到關鍵處時如何追問。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先試演三輪對話，再把確認過的角色指令放入網頁對話原型，讓學生掃 QR Code 進入，預設不保存可識別對話。請附上開啟與修改方式，帶我做以下測試。\n分別扮演直接索取答案、提出錯誤猜想與找到證據的學生，檢查角色是否依資料提供不同層次的回應。"
+      }
+    ]
   },
   {
     "id": "equilateral-pentagon-lab",
@@ -103,7 +133,13 @@
     ],
     "liveUrl": "https://resplendent-dieffenbachia-a087ca.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d815abd93e95033c1f237"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d815abd93e95033c1f237",
+    "starterPrompts": [
+      {
+        "title": "將正三角形堆疊研究做成可操作的幾何實驗",
+        "prompt": "我想將正三角形堆疊研究做成可操作的幾何實驗。第一輪請先問我能否提供起始圖、兩步手繪拼接和對應五邊長紀錄，並問我哪些邊允許貼合，等我回覆再動手。\n讀完資料後，依我的順序標記五條邊，解釋貼上後哪些邊消失或合併，請我確認方向和例外，保留尚未證明的猜想。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 SVG 畫可點選的外框，先做預覽、貼合、上一步和五元組同步顯示，從共用邊向外作正三角形。請附上開啟與修改方式，帶我做以下測試。\n逐步對照手算邊長，退一步再重做。若數值順序不同，先查起點和方向再改規則。"
+      }
+    ]
   },
   {
     "id": "escape-puzzle-library",
@@ -121,7 +157,13 @@
     ],
     "liveUrl": "https://escape-puzzle-libray.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/Escape-Puzzle-Libray",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d818a9938c58c62eef8b0"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d818a9938c58c62eef8b0",
+    "starterPrompts": [
+      {
+        "title": "把歷年密室逃脫素材整理成謎題庫",
+        "prompt": "我想把歷年密室逃脫素材整理成謎題庫。第一輪請先問我誰能看到解答，請我提供兩份可用謎題、配圖與教師解答，說明平常如何找題，等我回覆再動手。\n讀完資料後，把題幹、線索、道具、年度與解答配對，列出缺圖或疑似重複的版本，讓我選分類。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用資料表建立可依年份和題型搜尋的網頁，公開版只匯出學生可見欄位，教師解答分開保存。請附上開啟與修改方式，帶我做以下測試。\n以學生身分找題並試解，檢查圖片齊全且公開下載的資料沒有答案，再新增一題測試分類。"
+      }
+    ]
   },
   {
     "id": "logic-sets-visualizer",
@@ -138,7 +180,13 @@
     ],
     "liveUrl": "https://logic-sets-visualizer-20260904.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81f08d22d6ddeb3c570a"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81f08d22d6ddeb3c570a",
+    "starterPrompts": [
+      {
+        "title": "把命題推論做成可操作的集合圖",
+        "prompt": "我想把命題推論做成可操作的集合圖。第一輪請先問我年級、常見誤解，請我提供一個課堂命題和想讓學生辨別的推論，等我回覆再動手。\n讀完資料後，用日常語言重述條件和結論，畫出符合前提的不同可能，與我討論何時讓學生看到反例。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 SVG 畫集合，以按鈕分步顯示條件、可拖曳的例子與結論，保留重設功能。請附上開啟與修改方式，帶我做以下測試。\n用「所有 A 都是 B」測試，讓一點落在 B 內、A 外，確認畫面能說明逆命題未必成立。"
+      }
+    ]
   },
   {
     "id": "sel-light-shadow-voyage",
@@ -155,7 +203,13 @@
     ],
     "liveUrl": "https://sel-light-shadow-voyage.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fb9ffcf098f211191d"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fb9ffcf098f211191d",
+    "starterPrompts": [
+      {
+        "title": "把光影創作教案做成學生操作簡報",
+        "prompt": "我想把光影創作教案做成學生操作簡報。第一輪請先問我活動時間、現有光源與材料、希望觀察的合作行為，請我提供教案及有權展示的作品照片，等我回覆再動手。\n讀完資料後，把活動分成學生要觀察、預測和動手調整的時刻，和我選一個適合先猜再看的片段。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 HTML 試排一組大圖投影片，保留完整影子輪廓，由老師點擊揭示另一角度、操作指令與反思問題。請附上開啟與修改方式，帶我做以下測試。\n在暗教室試投影，確認後排能看清輪廓，揭示前看不到答案，且能返回前一張比較。"
+      }
+    ]
   },
   {
     "id": "kl66show",
@@ -173,7 +227,13 @@
     ],
     "liveUrl": "https://ChroHarp.github.io/KL66Show",
     "repoUrl": "https://github.com/ChroHarp/KL66Show",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8119a7d3f03515673537"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8119a7d3f03515673537",
+    "starterPrompts": [
+      {
+        "title": "把 66 法和 KJ 法做成教室投影工具",
+        "prompt": "我想把 66 法和 KJ 法做成教室投影工具。第一輪請先問我人數、分組、討論題目與可用時間，請我提供現有活動流程和幾張匿名想法卡，等我回覆再動手。\n讀完資料後，把個人發想、輪流分享、歸類和命名分開，和我討論哪些步驟需要倒數、哪些由老師決定前進。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用單頁 HTML 試做一輪，提供可暫停計時器、階段提示與可拖曳的想法卡，分類名稱由學生填寫。請附上開啟與修改方式，帶我做以下測試。\n模擬一組提早完成、一組需要加時，檢查返回上一步仍保留卡片和分類。"
+      }
+    ]
   },
   {
     "id": "circulatory-run",
@@ -192,7 +252,13 @@
     ],
     "liveUrl": "https://circulatory-run.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/CirculatoryRun",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d811a87adf19f16687b03"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d811a87adf19f16687b03",
+    "starterPrompts": [
+      {
+        "title": "把血液循環做成一段可玩的教學任務",
+        "prompt": "我想把血液循環做成一段可玩的教學任務。第一輪請先問我年級、操作裝置和學生常混淆的觀念，請我提供教材中的循環圖與講解筆記，等我回覆再動手。\n讀完資料後，沿圖追蹤一顆紅血球，列出經過的構造與氣體交換位置，和我決定哪裡值得暫停預測，哪些遊戲效果可能造成誤解。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先用網頁做一段路線選擇與回饋，確認科學內容後才用 Three.js 加入前進視角與觸控，標明遊戲簡化處。請附上開啟與修改方式，帶我做以下測試。\n故意選錯一次，確認能解釋原因。逐站對照原圖，檢查肺循環與體循環的氧氣變化是否相符。"
+      }
+    ]
   },
   {
     "id": "double-chess",
@@ -210,7 +276,13 @@
     ],
     "liveUrl": "https://doublechess-fe12e.web.app",
     "repoUrl": "https://github.com/ChroHarp/DoubleChess",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8181ace0c942fa376fd3"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8181ace0c942fa376fd3",
+    "starterPrompts": [
+      {
+        "title": "把黑白禁手棋的手寫推演表做成共編工具",
+        "prompt": "我想把黑白禁手棋的手寫推演表做成共編工具。第一輪請先問我四個數各代表什麼、怎麼排下一層，請我提供匿名手稿和兩層已核對的數值，等我回覆再動手。\n讀完資料後，先照原稿重畫一個節點，說明相鄰節點如何對齊、哪些格子由學生填寫，請我確認自訂符號的意義。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用網頁做兩個 Lv 分頁、往上增加一列節點及半透明參照層，先本機試填，對齊後再用 Firebase 測試授權共編。請附上開啟與修改方式，帶我做以下測試。\n用手稿核對新增一列後的節點數和位置。切換分頁再返回，確認學生輸入保留且參照層未改寫原值。"
+      }
+    ]
   },
   {
     "id": "isometric-puzzle",
@@ -228,7 +300,13 @@
     ],
     "liveUrl": "https://ChroHarp.github.io/Isometric_puzzle",
     "repoUrl": "https://github.com/ChroHarp/Isometric_puzzle",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81ac88fdd3beb7d83f9d"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81ac88fdd3beb7d83f9d",
+    "starterPrompts": [
+      {
+        "title": "做一個從三視圖反推積木的遊戲",
+        "prompt": "我想做一個從三視圖反推積木的遊戲。第一輪請先問我學生程度、積木範圍和視角慣例，請我提供一組積木草圖與前視、上視、右視圖，等我回覆再動手。\n讀完資料後，請用一個不對稱例子說明三個方向如何投影，和我討論同一組視圖若有多解，怎樣才算過關。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用立方格座標記錄積木，網頁可增減方塊並即時計算三張投影，依核定規則判定，提示時只標出不符的格子。請附上開啟與修改方式，帶我做以下測試。\n先核對右視圖有沒有左右顛倒，再試移除一顆被遮住的積木，檢查判定是否符合約定。"
+      }
+    ]
   },
   {
     "id": "6stars-puzzle",
@@ -246,7 +324,13 @@
     ],
     "liveUrl": "https://six-star-animals.netlify.app",
     "repoUrl": "https://github.com/ChroHarp/6Stars-Puzzle",
-    "notionUrl": "https://app.notion.com/p/44018ecbcf8d8165a56dda3c0205a7ca"
+    "notionUrl": "https://app.notion.com/p/44018ecbcf8d8165a56dda3c0205a7ca",
+    "starterPrompts": [
+      {
+        "title": "把一張動物圖做成六角星摺紙拼圖",
+        "prompt": "我想把一張動物圖做成六角星摺紙拼圖。第一輪請先問我學生年級、紙張大小，以及能否提供科展說明書的 C1(1) 圖、展開圖和有權使用的動物側面圖，等我回覆再動手。\n讀完資料後，請在展開圖標出摺合後相鄰的邊，說明身體放內①、頭放外5、尾放外4 時各片如何轉向。和我討論要先試現成套版或自製工具。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先用朝右、全身入鏡的白底圖試一張。自製時用網頁 Canvas 依三角形裁切、旋轉，保留縮放調整，輸出 A4 學習單和獨立解答。請附上開啟與修改方式，帶我做以下測試。\n印出剪摺，看頸部和尾根能否接回身體。若接反，先查方向，再改圖的位置。"
+      }
+    ]
   },
   {
     "id": "math-journal",
@@ -264,7 +348,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/Math-Journal",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81109bbac64431a00988"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81109bbac64431a00988",
+    "starterPrompts": [
+      {
+        "title": "把外文數學文章排成繁體中文講義",
+        "prompt": "我想把外文數學文章排成繁體中文講義。第一輪請先問我學生程度、譯名偏好和版面需求，請我提供有權使用的原文一頁、術語表與 LaTeX 範本，等我回覆再動手。\n讀完資料後，標出定義、公式、圖號和不確定的字，先用一小段與我討論譯法及保留原文的術語。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，依範本試譯一頁，數學式保留為可編輯 LaTeX，保留引文對應，交付原始碼及編譯預覽。請附上開啟與修改方式，帶我做以下測試。\n逐項比對量詞、負號、上下標和圖號，勘誤後把譯名寫回術語表，再處理下一頁。"
+      }
+    ]
   },
   {
     "id": "math-research-portal",
@@ -281,7 +371,13 @@
     ],
     "liveUrl": "https://majestic-crumble-4b0fbe.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d812d9198e0fca8c5d552"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d812d9198e0fca8c5d552",
+    "starterPrompts": [
+      {
+        "title": "整理一個學生能自行查找的數學研究資源站",
+        "prompt": "我想整理一個學生能自行查找的數學研究資源站。第一輪請先問我學生目前的研究階段，請我提供常用網址、課程主題和一個學生曾提出的問題，等我回覆再動手。\n讀完資料後，依學生想完成的任務分類，列出來源、適用程度和需要登入的項目，和我決定第一條查找路線。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 HTML 和可更新的連結清單試做一頁，每個入口寫明能找到什麼，未能打開查證的連結另列。請附上開啟與修改方式，帶我做以下測試。\n請一位學生從問題出發找一篇相關研究，說明如何選到它，再依卡住的地方修改分類。"
+      }
+    ]
   },
   {
     "id": "scientific-paper-translator",
@@ -298,7 +394,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d813abcfaeb70c712b06f"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d813abcfaeb70c712b06f",
+    "starterPrompts": [
+      {
+        "title": "把期刊翻譯流程存成可重複使用的 AI 技能",
+        "prompt": "我想把期刊翻譯流程存成可重複使用的 AI 技能。第一輪請先問我我用哪種 AI、每次都要重講哪些要求，請我提供授權樣頁、滿意的譯稿與圖表範例，等我回覆再動手。\n讀完資料後，把固定規則和每篇都要詢問的選項分開，與我確認翻譯、圖表裁切和校對的順序。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先跑一頁，保留圖說與頁碼。成功後把流程寫成 SKILL.md，固定裁圖與 LaTeX 組版交給 Python，附安裝與呼叫例子。環境不支援技能時給我可貼上的操作說明。請附上開啟與修改方式，帶我做以下測試。\n開新對話換一張含跨欄圖的樣頁，確認會詢問缺件、保留圖說並標出無法辨認的符號。"
+      }
+    ]
   },
   {
     "id": "jhmc-archive",
@@ -316,7 +418,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/JHMC-Archive",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8192849aee02e3771d95"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8192849aee02e3771d95",
+    "starterPrompts": [
+      {
+        "title": "把數學競賽試題整理成可重新組卷的題庫",
+        "prompt": "我想把數學競賽試題整理成可重新組卷的題庫。第一輪請先問我題目來源、分類習慣和試卷格式，請我提供有權使用的一題含圖樣題與空白試卷範本，等我回覆再動手。\n讀完資料後，對照原圖轉寫題文、公式和幾何條件，標出辨識不清之處，和我決定哪些圖保留原圖、哪些用 TikZ 重繪。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先做原題與 LaTeX 預覽並列的校對頁，核准後存入題庫，依標籤選題並匯出試卷，詳解分開。請附上開啟與修改方式，帶我做以下測試。\n編譯後對照負號、根號範圍、點名和題號，確認沒有從示意圖擅自加上等長或直角條件。"
+      }
+    ]
   },
   {
     "id": "ezlatex",
@@ -334,7 +442,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/EzLatex",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b68381c25f4dad6cbc"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b68381c25f4dad6cbc",
+    "starterPrompts": [
+      {
+        "title": "建立能即時預覽中文數學講義的本機編輯器",
+        "prompt": "我想建立能即時預覽中文數學講義的本機編輯器。第一輪請先問我作業系統、安裝權限和常用字型，請我提供一小段中文公式原稿和預期版面，等我回覆再動手。\n讀完資料後，先檢查能否用 XeLaTeX 編譯樣稿，列出缺件，和我決定需要手動編譯或邊改邊預覽。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用本機網頁做左側原稿、右側 PDF 預覽，透過 Node.js 呼叫本機編譯器，出錯時顯示行號並保留上次成功結果。請附上開啟與修改方式，帶我做以下測試。\n改一個分數，再刻意漏掉括號，確認能找到錯誤、修正並下載新版 PDF。"
+      }
+    ]
   },
   {
     "id": "mathtree",
@@ -352,7 +466,13 @@
     ],
     "liveUrl": "https://math-tree-jge.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/MathTree",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eaa835f8076de6d7a3"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eaa835f8076de6d7a3",
+    "starterPrompts": [
+      {
+        "title": "把散落的數學講義整理成教材樹",
+        "prompt": "我想把散落的數學講義整理成教材樹。第一輪請先問我年級、課綱版本及備課時習慣的找法，請我提供一個單元的領綱節錄與兩份講義，等我回覆再動手。\n讀完資料後，列出知識點、先備概念、延伸關係和來源頁碼，把推測的關聯交給我確認。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，將核定節點和連線存成資料表，做可切換目錄與心智圖的網頁，點節點能回到授權範圍內的講義位置。請附上開啟與修改方式，帶我做以下測試。\n從兩個不同單元找同一個延伸概念，檢查能否回到正確頁碼，並清楚區分課綱要求與自訂延伸。"
+      }
+    ]
   },
   {
     "id": "ai-manimgx-guide",
@@ -369,7 +489,8 @@
     ],
     "liveUrl": "https://ai-manim-teaching-guide.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eb8eb6c80891c9770c"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eb8eb6c80891c9770c",
+    "starterPrompts": []
   },
   {
     "id": "manimgx-edu",
@@ -387,7 +508,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/ManimGX-Edu",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81ffae3cee279c67f852"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81ffae3cee279c67f852",
+    "starterPrompts": [
+      {
+        "title": "把一段數學推理做成有旁白的動畫",
+        "prompt": "我想把一段數學推理做成有旁白的動畫。第一輪請先問我學生卡在哪一步，請我提供原題、正確推導、手繪圖和希望使用的講解語言，等我回覆再動手。\n讀完資料後，先畫出起點、變化中與終點三格分鏡，列出移動時不能改變的數學關係，和我討論旁白停頓。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，以 ManimGX 試做一段低解析動畫，逐句產生語音與字幕，依實際音長安排動作，再用 FFmpeg 合成預覽。請附上開啟與修改方式，帶我做以下測試。\n暫停在中間格核對標記和幾何關係，聽公式讀音，確認旁白提到物件時畫面已出現。"
+      }
+    ]
   },
   {
     "id": "envelope-model",
@@ -405,7 +532,13 @@
     ],
     "liveUrl": "https://ChroHarp.github.io/EnvelopeModel",
     "repoUrl": "https://github.com/ChroHarp/EnvelopeModel",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d815ca42ae461ec4fbc88"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d815ca42ae461ec4fbc88",
+    "starterPrompts": [
+      {
+        "title": "做一個能調整半徑的內外擺線實驗",
+        "prompt": "我想做一個能調整半徑的內外擺線實驗。第一輪請先問我學生學過哪些圓的概念，請我提供草圖或參數式，並問我要追蹤的是圓周上一點或一族直線，等我回覆再動手。\n讀完資料後，先說明定圓、動圓、描點及無滑動條件，和我決定要先呈現滾動、軌跡或包絡線，標出尚缺的規則。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 JavaScript 和 Canvas 讓同一個角度控制動圓與描點，加入半徑滑桿、暫停和清除軌跡，再依確認的直線規則疊圖。請附上開啟與修改方式，帶我做以下測試。\n先做內滾，定圓半徑為動圓兩倍時，圓周描點應走出一條直徑。若畫成橢圓，請查自轉方向和描點位置。"
+      }
+    ]
   },
   {
     "id": "infect-square",
@@ -423,7 +556,13 @@
     ],
     "liveUrl": "https://ChroHarp.github.io/InfectSquare",
     "repoUrl": "https://github.com/ChroHarp/InfectSquare",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d817582bddf76b2205c1b"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d817582bddf76b2205c1b",
+    "starterPrompts": [
+      {
+        "title": "將感染方塊規則做成可逐步推演的棋盤",
+        "prompt": "我想將感染方塊規則做成可逐步推演的棋盤。第一輪請先問我棋盤大小、鄰居定義和感染條件，請我提供一張起始盤面及手推兩輪的結果，等我回覆再動手。\n讀完資料後，用我的例子比較整輪同步更新和逐格立即更新的差異，和我確認邊角與停止條件。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，做單頁 HTML 方格，能設定初始格、前進一輪、復原和重設，用不同顏色標出本輪新增格並顯示數量。請附上開啟與修改方式，帶我做以下測試。\n對照手推的每一格，再測棋盤角落與完全不再變動的盤面，若不一致請找出第一個分歧。"
+      }
+    ]
   },
   {
     "id": "double-chess-3d-map",
@@ -441,7 +580,13 @@
     ],
     "liveUrl": "https://double-chess3-d-map.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/DoubleChess3DMap",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fdb1e2e0b5d3a7b5e4"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fdb1e2e0b5d3a7b5e4",
+    "starterPrompts": [
+      {
+        "title": "把棋譜畫成立體博弈樹",
+        "prompt": "我想把棋譜畫成立體博弈樹。第一輪請先問我棋局規則、輪到誰走和研究目的，請我提供一個小盤面、合法走法與手畫的前兩層分支，等我回覆再動手。\n讀完資料後，逐步列出每一步如何改變盤面，請我決定對稱盤面與不同路徑到達的相同狀態要分開或合併。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先遞迴展開兩層，以 Three.js 畫出可旋轉的節點和連線，點節點顯示盤面與來時走法，限制展開深度。請附上開啟與修改方式，帶我做以下測試。\n逐層對照手畫分支數，沿一條路徑回放，若少一支請分辨是規則判定或合併造成。"
+      }
+    ]
   },
   {
     "id": "hollow-purple-three",
@@ -458,7 +603,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d811f887bcefaaa955a80"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d811f887bcefaaa955a80",
+    "starterPrompts": [
+      {
+        "title": "從正面與側面參考圖建構可旋轉的光束模型",
+        "prompt": "我想從正面與側面參考圖建構可旋轉的光束模型。第一輪請先問我想觀察的空間關係，請我提供有權使用的兩個視角、已知比例和希望能單獨開關的部分，等我回覆再動手。\n讀完資料後，在兩張圖對照核心、螺旋和岩石帶，標明可量出的比例與只能推測的深度，讓我選擇核心形狀及旋轉方式。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 Three.js 先做無光效的球體或橢球核心，以可調半徑與節距的參數曲線繞出螺旋。給我正側面預覽，核准後分層加岩石、發光與靜止電光，提供拖曳及暫停。請附上開啟與修改方式，帶我做以下測試。\n關閉光效轉到側面，確認核心沒有變成圓柱。只改螺旋節距，檢查其他層的位置是否維持。"
+      }
+    ]
   },
   {
     "id": "math-plamo",
@@ -476,7 +627,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/Math-Plamo",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81de8a24e30dee7f934a"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81de8a24e30dee7f934a",
+    "starterPrompts": [
+      {
+        "title": "交給 Agent 的第一輪指令",
+        "prompt": "請先讀取我附的簡報、研究說明書與 GeoGebra 檔，先不要做整份簡報。逐頁列出原始公式、符號定義、可調變數與範圍，附來源頁碼。看不清楚或無法讀取的地方標出來讓我確認。\n請逐項建議哪些只需公式排版、哪些適合用網頁即時重畫、哪些應保留原本的 GeoGebra 操作。每項都說明學生可以改什麼、哪些關係必須保持，以及可以用什麼已知結果驗證。等我選好一幕再試做。"
+      }
+    ]
   },
   {
     "id": "psjh-gifted-114-showcase",
@@ -493,7 +650,13 @@
     ],
     "liveUrl": "https://psjh-gifted-114-showcase.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eebd6ac8b009b81dc3"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81eebd6ac8b009b81dc3",
+    "starterPrompts": [
+      {
+        "title": "將成果發表會流程做成手機導覽頁",
+        "prompt": "我想將成果發表會流程做成手機導覽頁。第一輪請先問我參加者有哪些身分，請我提供最新流程表、場地圖與分流規則，移除私人會議名單，等我回覆再動手。\n讀完資料後，找出家長最容易走錯的轉場，讓我選擇用時間軸或分組路線引導。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，把一段流程做成 HTML 任務卡，顯示目前活動、下一站、地點及人工切換，時間由同一份議程讀取。請附上開啟與修改方式，帶我做以下測試。\n模擬一場延遲十分鐘，確認家長能手動回看上一站並找到正確的下一站。"
+      }
+    ]
   },
   {
     "id": "igp-local",
@@ -511,7 +674,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/IGP-local",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81019c1def3c631fab95"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81019c1def3c631fab95",
+    "starterPrompts": [
+      {
+        "title": "建立離線填寫的 IGP 系統",
+        "prompt": "我想建立離線填寫的 IGP 系統。第一輪請先問我最耗時的填表步驟、電腦環境及輸出格式，請我只提供空白表單及虛構範例，等我回覆再動手。\n讀完資料後，對照原表列出重複欄位、每學期變動項目及必填條件，請我挑一節試作。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用本機網頁和 SQLite 儲存虛構紀錄，僅限本機連線，先做新增、修改、重開與套回原表，說明備份方法。請附上開啟與修改方式，帶我做以下測試。\n斷網重新開啟，改一筆跨學期資料，核對舊紀錄未被覆蓋，長文字在匯出文件中仍可讀。"
+      }
+    ]
   },
   {
     "id": "class-library-android",
@@ -528,7 +697,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/class-library-android",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d810f8b88dac6158ea7e4"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d810f8b88dac6158ea7e4",
+    "starterPrompts": [
+      {
+        "title": "用 Android 手機掃碼辦理班級借還書",
+        "prompt": "我想用 Android 手機掃碼辦理班級借還書。第一輪請先問我現有借閱系統、手機版本和掃碼需求，請我提供兩本虛構館藏的條碼及匿名欄位範例，等我回覆再動手。\n讀完資料後，和我釐清 ISBN 與每一本書的館藏編號如何區分，以及斷線時該怎麼顯示。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先用 Android 相機掃碼和測試資料做查書、確認借出與歸還，再討論連接既有資料庫的權限。請附上開啟與修改方式，帶我做以下測試。\n拿兩本同 ISBN 不同館藏號的書試掃，檢查連掃與斷線不會造成重複借出或誤報成功。"
+      }
+    ]
   },
   {
     "id": "class-library-web",
@@ -546,7 +721,13 @@
     ],
     "liveUrl": "https://psjh-ez-library.web.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81189a24ef204d0cc03a"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81189a24ef204d0cc03a",
+    "starterPrompts": [
+      {
+        "title": "做一套班級圖書借閱網頁",
+        "prompt": "我想做一套班級圖書借閱網頁。第一輪請先問我借還流程、誰能管理館藏，請我提供虛構書目和讀者代號，等我回覆再動手。\n讀完資料後，把一本書從在架到借出、歸還的狀態列出來，和我確認預約及逾期是否需要。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，以測試用 Firebase 建立網頁，提供搜尋、借還和即時狀態，限制只有授權者能修改資料，公開查詢隱藏讀者身分。請附上開啟與修改方式，帶我做以下測試。\n兩台裝置同時借同一本書，只能一筆成功。歸還後兩端都要恢復可借。"
+      }
+    ]
   },
   {
     "id": "psjh-gifted",
@@ -563,7 +744,13 @@
     ],
     "liveUrl": "https://www.psjh.tyc.edu.tw/PSJHGifted/",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8127a6a4e98c65d0b288"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8127a6a4e98c65d0b288",
+    "starterPrompts": [
+      {
+        "title": "用班級現有資料更新官網",
+        "prompt": "我想用班級現有資料更新官網。第一輪請先問我最常來訪的對象及舊站必須保留的功能，請我提供舊站頁面、當年度課程資料、核准照片和校方發布限制，等我回覆再動手。\n讀完資料後，列出過期資訊、缺件與家長常找的入口，和我決定互動探索和一般選單如何並存。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，在副本用 HTML 試排首頁和一個課程頁，消息從可更新的資料表載入，保留原網址對應，先給手機預覽。請附上開啟與修改方式，帶我做以下測試。\n請同事跳過動畫找到課程和聯絡方式，再換一則消息確認首頁能更新。"
+      }
+    ]
   },
   {
     "id": "psjh-honor",
@@ -581,7 +768,13 @@
     ],
     "liveUrl": "https://ChroHarp.github.io/PSJH-Honor",
     "repoUrl": "https://github.com/ChroHarp/PSJH-Honor",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81708913ca1d10b4200c"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81708913ca1d10b4200c",
+    "starterPrompts": [
+      {
+        "title": "從歷年獲獎資料建立可搜尋的榮譽榜",
+        "prompt": "我想從歷年獲獎資料建立可搜尋的榮譽榜。第一輪請先問我要依學年度或競賽年度查找，請我提供幾筆核准公開的得獎紀錄與公告範例，等我回覆再動手。\n讀完資料後，標出同名作品、不同賽事階段及可能重複的紀錄，讓我確認合併原則與姓名顯示範圍。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，將試算表轉成網頁讀取的 JSON，先做年份、類別搜尋和作品詳情，列出無法判斷的資料。請附上開啟與修改方式，帶我做以下測試。\n用同一作品分別獲市賽與全國獎的例子，檢查能查到兩筆獎項且作品數只算一件。"
+      }
+    ]
   },
   {
     "id": "interaction-classroom",
@@ -599,7 +792,13 @@
     ],
     "liveUrl": "https://interaction-classroom.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/InteractionClassroom",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81a5a972e79e3dce79dc"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81a5a972e79e3dce79dc",
+    "starterPrompts": [
+      {
+        "title": "把班級成果做成可探索的立體教室",
+        "prompt": "我想把班級成果做成可探索的立體教室。第一輪請先問我訪客最想看到什麼，請我提供教室草圖、兩件可公開作品與照片，並問我常用的展示裝置，等我回覆再動手。\n讀完資料後，請把展品、擺放位置和點擊後呈現的資料配對，與我討論從入口看見什麼、如何返回。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 Three.js 先做一間簡單教室和兩個可點物件，點擊時鏡頭推近並顯示網頁文字，另設共用同一份資料的清單入口。請附上開啟與修改方式，帶我做以下測試。\n用手機點展品、讀長文、返回原視角，再由清單找同一件作品，確認兩邊內容相同。"
+      }
+    ]
   },
   {
     "id": "homework",
@@ -616,7 +815,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81bd8351e8d37b229562"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81bd8351e8d37b229562",
+    "starterPrompts": [
+      {
+        "title": "讓不同教室的作業集中登記並定時彙整",
+        "prompt": "我想讓不同教室的作業集中登記並定時彙整。第一輪請先問我分組方式、通知對象和學校允許的管道，請我提供空白登記表及兩筆虛構作業，等我回覆再動手。\n讀完資料後，與我確認補登、更正、假日和發送前誰要審閱，先畫出從掃碼到收到摘要的流程。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 Google 試算表與 Apps Script 做手機表單及每日摘要預覽，限授權教師操作。先測試寄給自己，若選 LINE 再討論 Messaging API，勿使用 LINE Notify。請附上開啟與修改方式，帶我做以下測試。\n用兩組資料測試更正與重複提交，檢查摘要只保留正確版本，且沒有傳給正式群組。"
+      }
+    ]
   },
   {
     "id": "paxlet",
@@ -634,7 +839,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81989490ce20e7e42291"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81989490ce20e7e42291",
+    "starterPrompts": [
+      {
+        "title": "先試作單機回應牆",
+        "prompt": "請做一個可直接打開的單檔 HTML 原型。教師可以輸入問題，以三筆虛構回答模擬學生投稿。每張卡片顯示代號和文字，教師可先隱藏內容、再一次揭示全班回答。支援匯出 JSON，清空前要確認。只在本機運作，標明這是單機示範。請用手機寬度與投影畫面測試長回答會不會被截斷。"
+      }
+    ]
   },
   {
     "id": "psjh-gifted-2027-deid",
@@ -651,7 +862,13 @@
     ],
     "liveUrl": "https://drive.google.com/file/d/1NDukfXZOUEid2wD4Y6E9t_tDGJhvH8gi/view",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81e7bc4ae8993f29b306"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81e7bc4ae8993f29b306",
+    "starterPrompts": [
+      {
+        "title": "確認內容後的風格與操作指令",
+        "prompt": "依我們選定的資料與順序試排兩頁。從十週年班徽取酒紅與金色，照片保留白邊貼紙感。現場版由講者點擊逐項揭示，公開 PDF 要能獨立閱讀。只用核准的去識別素材，缺圖先留位置。"
+      }
+    ]
   },
   {
     "id": "start-ai-motor",
@@ -668,7 +885,8 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/StartAIMotor",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d816296d9e229f22fdf78"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d816296d9e229f22fdf78",
+    "starterPrompts": []
   },
   {
     "id": "ai-handout-workshop",
@@ -686,7 +904,13 @@
     ],
     "liveUrl": "https://ai-handout-workshop.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/ai-handout-workshop",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81839df5fab043f0eac1"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81839df5fab043f0eac1",
+    "starterPrompts": [
+      {
+        "title": "把同一份課程整理成研習講義和互動簡報",
+        "prompt": "我想把同一份課程整理成研習講義和互動簡報。第一輪請先問我研習時間、設備與學員要完成的作品，請我提供舊教案、講義和曾經卡關的例子，等我回覆再動手。\n讀完資料後，比對教師示範與學員實作的時間，請我選一段最值得試教的內容，先確認學員應留下什麼成果。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，以同一份 Markdown 文稿試做一頁 A4 講義及兩幕 HTML 簡報，講義留操作空間，投影分次揭示，另做兩者共用入口。請附上開啟與修改方式，帶我做以下測試。\n改一個活動名稱，核對講義和簡報同步更新，再印一頁並用手機開啟入口。"
+      }
+    ]
   },
   {
     "id": "ai-radar",
@@ -704,7 +928,13 @@
     ],
     "liveUrl": "https://ai-radar-pink.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/ai-radar",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d819da862d5a55e30b873"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d819da862d5a55e30b873",
+    "starterPrompts": [
+      {
+        "title": "做一個手機投票、現場投影的二維分布圖",
+        "prompt": "我想做一個手機投票、現場投影的二維分布圖。第一輪請先問我想比較哪兩件事、參與人數和現場網路，請我提供題目與選項，等我回覆再動手。\n讀完資料後，用兩筆虛構回答示範如何落在兩軸上，和我確認重複投票、同位置多人及歷史場次要如何顯示。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，做手機投票頁和投影頁，以場次代碼區隔資料，透過即時資料庫更新匿名統計，附測試用 QR Code。請附上開啟與修改方式，帶我做以下測試。\n用兩台手機選同一組答案，確認圖上能讀出兩人，另開新場次後人數從零開始。"
+      }
+    ]
   },
   {
     "id": "ai-prep-taipei-slides",
@@ -721,7 +951,13 @@
     ],
     "liveUrl": "https://charming-buttercream-eaf430.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b09489ef7c977022c2"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b09489ef7c977022c2",
+    "starterPrompts": [
+      {
+        "title": "把一次備課經驗做成教師研習互動簡報",
+        "prompt": "我想把一次備課經驗做成教師研習互動簡報。第一輪請先問我研習長度、現場設備和學員常遇到的困難，請我提供原教案、修改過的教材及可分享的對話，等我回覆再動手。\n讀完資料後，從前後版本找出一次重要修改，標明老師的判斷與 AI 的協助，和我決定哪裡停下來讓學員試做。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，依核定素材試排一段 HTML 簡報，以點擊切換原稿與修訂稿，提供可複製的操作指令和手機閱讀版。請附上開啟與修改方式，帶我做以下測試。\n請同事換自己的教案試一次，若只能重做我的例子，找出需要改成提問的條件。"
+      }
+    ]
   },
   {
     "id": "taianese-reading",
@@ -739,7 +975,13 @@
     ],
     "liveUrl": "https://taiwanese-reading-ama.chroharp.chatgpt.site/",
     "repoUrl": "https://github.com/ChroHarp/TaianeseReading",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8180a76df60c1a67b754"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8180a76df60c1a67b754",
+    "starterPrompts": [
+      {
+        "title": "把台語朗讀材料做成逐句聆聽網頁",
+        "prompt": "我想把台語朗讀材料做成逐句聆聽網頁。第一輪請先問我學生程度、使用的腔口和拼音標準，請我提供可使用的短文、錄音及校訂過的台羅，等我回覆再動手。\n讀完資料後，先挑兩句列出文字、拼音和音檔起訖秒數，標記不確定的讀音，和我討論要逐句或逐詞對照。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 HTML 音訊播放器依時間碼播放選句，提供重播、台羅顯隱與螢光筆標記，讓對照表可單獨修訂。請附上開啟與修改方式，帶我做以下測試。\n連續點兩句，確認沒有吃掉句尾或播到下一句，請熟悉該腔口的老師核對讀音。"
+      }
+    ]
   },
   {
     "id": "sel-light-shadow-teachers",
@@ -756,7 +998,13 @@
     ],
     "liveUrl": "https://sel-light-shadow-teachers.netlify.app",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81418493c78317aa9fa5"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81418493c78317aa9fa5",
+    "starterPrompts": [
+      {
+        "title": "版面與操作指令",
+        "prompt": "先讀我核定的照片與講稿對照表，用教學攝影誌風格試排這一段。米白底、深色字、大照片與側欄圖說。照片先出現，由我點擊揭示觀察與提問。圖說太長就拆頁，保留作品和影子的完整畫面。"
+      }
+    ]
   },
   {
     "id": "group-edit",
@@ -773,7 +1021,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d8144b1d6f82ad203b56d"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d8144b1d6f82ad203b56d",
+    "starterPrompts": [
+      {
+        "title": "確認流程後，可單獨試做看板",
+        "prompt": "請讀取我確認過的流程表，用單檔 HTML 做一個教學用迷你看板。欄名與可移動方向依流程表決定，遇到未定義的退回路徑先問我。放入一張虛構任務卡，提供拖曳和手機點選移動，能重置練習並匯出 JSON。用正常交件與被退修兩條路徑測試，列出卡片最後所在的位置。"
+      }
+    ]
   },
   {
     "id": "ai-reserch-guidence",
@@ -791,7 +1045,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/AI-Reserch-Guidence",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81f581cddd07cd9e5e91"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81f581cddd07cd9e5e91",
+    "starterPrompts": [
+      {
+        "title": "給 Agent 的協作指令",
+        "prompt": "先讀我提供的案例和講綱，把有紀錄支持的事實、我的教學判斷與尚待確認的地方分開，附上來源位置。先和我討論取捨。等我確認後，再用既有版型試排一段，讓講者能分步揭示、複製練習文字並控制倒數。"
+      }
+    ]
   },
   {
     "id": "line-webhook",
@@ -809,7 +1069,13 @@
     ],
     "liveUrl": "https://line-webhook-tan.vercel.app",
     "repoUrl": "https://github.com/ChroHarp/line-webhook",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81d18bd0c23586367d39"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81d18bd0c23586367d39",
+    "starterPrompts": [
+      {
+        "title": "讓 LINE 機器人接收班級通知測試事件",
+        "prompt": "我想讓 LINE 機器人接收班級通知測試事件。第一輪請先問我通知對象、是否有官方帳號及可用的測試環境，請我給一則虛構訊息，勿索取密鑰，等我回覆再動手。\n讀完資料後，用一則事件說明 LINE、接收網址和後續通知各負責什麼，確認哪些資訊需要保留。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，用 LINE Messaging API 與 Vercel 建立測試 Webhook，以環境變數管理密鑰、驗證簽章，只記錄事件類型。先不向正式群組發送。請附上開啟與修改方式，帶我做以下測試。\n在測試帳號傳一次訊息，確認只處理一次、無效簽章會被拒絕，紀錄中沒有訊息原文或個人識別碼。"
+      }
+    ]
   },
   {
     "id": "img2vec",
@@ -827,7 +1093,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/img2vec",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fbb0cec02bcda555e7"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81fbb0cec02bcda555e7",
+    "starterPrompts": [
+      {
+        "title": "把點陣圖轉成可編輯的向量圖",
+        "prompt": "我想把點陣圖轉成可編輯的向量圖。第一輪請先問我用途是印刷、改色或雷切，請我提供可使用的 PNG、希望保留的細節和輸出尺寸，等我回覆再動手。\n讀完資料後，指出哪些是輪廓、孔洞和雜點，討論可接受的簡化程度及圖片是否能上傳。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先用本機 OpenCV 找輪廓並輸出 SVG，提供原圖疊合預覽。若需 AI 判讀複雜區域，先說明要傳送的內容並取得同意。請附上開啟與修改方式，帶我做以下測試。\n在 Inkscape 放大並單獨選取路徑，檢查內孔、重複線、尺寸及封閉性。"
+      }
+    ]
   },
   {
     "id": "colab-ai-video-workspace",
@@ -845,7 +1117,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/colab-ai-video-workspace",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8175a0cce2528e392809"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d8175a0cce2528e392809",
+    "starterPrompts": [
+      {
+        "title": "用 Colab 接續本機的教學影片製作",
+        "prompt": "我想用 Colab 接續本機的教學影片製作。第一輪請先問我影片目標、可用電腦和雲端額度，請我提供一段授權素材、預期輸出及現有腳本，等我回覆再動手。\n讀完資料後，畫出本機、GitHub、Drive 和 Colab 各自負責的工作，與我確認哪些素材可上雲及運算預算。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，先做一份 Colab 筆記本，用 Drive 讀寫三秒樣片，GitHub 只放程式及說明，保留進度，使用付費資源前先問我。請附上開啟與修改方式，帶我做以下測試。\n重新連線後從已完成的步驟繼續，確認影片可播放、原檔未覆蓋，記錄實際耗時。"
+      }
+    ]
   },
   {
     "id": "colab-voicelab",
@@ -863,7 +1141,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/Colab-VoiceLab",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b687eae08b1134fa80"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d81b687eae08b1134fa80",
+    "starterPrompts": [
+      {
+        "title": "替數學教學短片製作台灣華語旁白",
+        "prompt": "我想替數學教學短片製作台灣華語旁白。第一輪請先問我講解對象、語速和停頓位置，請我提供一段有算式的講稿、讀音偏好和對應畫面秒數，等我回覆再動手。\n讀完資料後，先把符號改寫成可以朗讀的句子，列出多音字及兩種可能讀法，讓我選定。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，以 Edge TTS 的台灣華語聲音試做兩句，逐句存音檔並記錄秒數，保留字幕原式與口語稿對照。請附上開啟與修改方式，帶我做以下測試。\n只聽聲音試寫回算式，若分母範圍聽不清楚，改停頓或措辭後只重做該句。"
+      }
+    ]
   },
   {
     "id": "interaction-office",
@@ -881,7 +1165,17 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/InteractionOffice",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d816c8edccdd663532161"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d816c8edccdd663532161",
+    "starterPrompts": [
+      {
+        "title": "第一輪｜先做一條走得通的路線",
+        "prompt": "請讀取我附的作品表、案例介紹和場景參考圖。先列出分類、各類筆數、缺漏與重複，未確認可公開的資料先排除。請提出「分類、場景站點、訪客操作」對照表，等我確認。\n確認後請在獨立資料夾建立可執行的靜態網站。從真實資料挑一個分類、兩件作品，試做入口和第一站。畫面採橫向像素風環廊，滾動時鏡頭移向下一站，到站後浮出作品清單。點作品打開介紹、使用方式與有效連結，按 Esc 或關閉鈕回到原站。沒有網址的作品保留完整說明，隱藏外連按鈕。\n先用可替換的場景草圖，把中文標籤與面板做成網頁文字。請啟動預覽，告訴我如何試走這條路線，先不要發布。"
+      },
+      {
+        "title": "第二輪｜確認操作後再擴充",
+        "prompt": "請沿用我確認的導覽方式，把作品和分類分別放進 projects.json 與 categories.json。依實際分類建立其餘站點，分類數量與作品筆數從資料計算。加入快速跳站、手機可點選的導覽，以及不依賴場景動畫的搜尋清單。兩種入口要開啟同一份作品詳情。\n用一件有網址、一件無網址的作品測試。確認捲動長介紹時不會跳站，關閉後回到原作品，手機也能返回。請附桌機和手機預覽，告訴我日後新增一件作品只要改哪裡。"
+      }
+    ]
   },
   {
     "id": "fusion360-voronoi-pattern",
@@ -898,7 +1192,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "https://github.com/ChroHarp/fusion360-voronoi-pattern",
-    "notionUrl": "https://app.notion.com/p/42818ecbcf8d818d8be0ef9a88d16004"
+    "notionUrl": "https://app.notion.com/p/42818ecbcf8d818d8be0ef9a88d16004",
+    "starterPrompts": [
+      {
+        "title": "改造 Fusion 360 的 Voronoi 開孔外掛",
+        "prompt": "我想改造 Fusion 360 的 Voronoi 開孔外掛。第一輪請先問我軟體版本、加工方式和最小留邊，請我提供外掛來源、授權說明及一張目標平面截圖，等我回覆再動手。\n讀完資料後，說明原有外掛如何選面、產生多邊形及開孔，讓我選一個最需要改的行為。缺資料時請說明可以拿什麼替代，讓我選擇。\n我確認後，在副本用 Fusion Python API 只改選定功能，先在矩形測試片預覽，再說明安裝及復原步驟。請附上開啟與修改方式，帶我做以下測試。\n量測外框及相鄰孔間最窄處，確認沒有越界，再試含內孔的平面。"
+      }
+    ]
   },
   {
     "id": "grayscale23d",
@@ -915,7 +1215,13 @@
     ],
     "liveUrl": "",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81b3b4f1e5ef6ee84d67"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81b3b4f1e5ef6ee84d67",
+    "starterPrompts": [
+      {
+        "title": "可直接試做的功能提示詞",
+        "prompt": "請用 Python 做一個本機小工具，讀取灰階 PNG，輸出有底板、四周封閉的 STL。先採黑色最低、白色最高，底板 2 mm，浮雕起伏 3 mm，關閉平滑。請自行產生灰階值為 0、128、255 的三色帶測試圖，報告各區離底面的高度、模型長寬及網格是否封閉。說明像素間距如何換算實際尺寸，附上執行方式和測試結果。"
+      }
+    ]
   },
   {
     "id": "fusion360-3d-print-handout",
@@ -932,6 +1238,16 @@
     ],
     "liveUrl": "",
     "repoUrl": "",
-    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81c3a6f3d001288c16a8"
+    "notionUrl": "https://app.notion.com/p/44718ecbcf8d81c3a6f3d001288c16a8",
+    "starterPrompts": [
+      {
+        "title": "第一輪｜讀範本，試排兩種頁面",
+        "prompt": "請先讀我附的舊版 Word 講義、新章節文稿和操作截圖。舊版提供排版依據，新稿才是內容來源。請先列出紙張尺寸、邊界、標題層級、內文字型與大小、行距、段距、圖說與表格格式。再把每個步驟配對到截圖檔名，缺圖或看不清楚的地方列出來問我。\n請另存新檔，保留原範本。先試排一頁參數表和一頁圖文操作步驟，沿用原講義的資訊密度。用 Word 原生標題、編號、段落和可編輯表格。圖片保持比例，裁去無關空白，保留必要選單、輸入數值和選取位置。每張圖緊鄰對應步驟，圖說跟圖同頁。\n請交付可編輯的 .docx 和兩頁實際渲染預覽，等我確認後再排整章。"
+      },
+      {
+        "title": "第二輪｜依照試稿排完整章並檢查分頁",
+        "prompt": "請沿用我確認的兩頁樣式排完整份講義。標題與下一段保持同頁，步驟編號連續。表格跨頁時重複標題列，避免把同一筆參數拆成兩頁。若圖文放不下，先調整裁切與段距，必要時把整個操作步驟移到下一頁，維持內文字級。\n完成後請從最終 Word 檔匯出 PDF，逐頁檢查標題落單、圖說分離、截圖過小、表格超出版心、重疊和多餘空白頁。回到 Word 原檔修正，再匯出複查。交付可編輯的 .docx 和校樣 PDF，列出尚缺的素材。若無法實際渲染，請明確標示未完成的檢查。"
+      }
+    ]
   }
 ]

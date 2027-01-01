@@ -12,6 +12,7 @@ const els = {
   quickDock: document.getElementById('quick-dock'),
   dockToggleBtn: document.getElementById('dock-toggle-btn'),
   listView: document.getElementById('list-view'),
+  listSub: document.getElementById('list-sub'),
   listSearch: document.getElementById('list-search'),
   listGroups: document.getElementById('list-groups'),
   listBackStageBtn: document.getElementById('list-back-stage-btn'),
@@ -19,6 +20,8 @@ const els = {
   dialogTitle: document.getElementById('dialog-title'),
   dialogSubmeta: document.getElementById('dialog-submeta'),
   dialogDesc: document.getElementById('dialog-description'),
+  dialogPromptsSection: document.getElementById('dialog-prompts-section'),
+  dialogPrompts: document.getElementById('dialog-prompts'),
   dialogUsage: document.getElementById('dialog-usage'),
   dialogLocalNotice: document.getElementById('dialog-local-notice'),
   dialogLinks: document.getElementById('dialog-links')
@@ -63,6 +66,32 @@ function setupDialogLightDismissFallback(dialog) {
   });
 }
 
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fall through to textarea fallback
+    }
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
 function openProjectModal(proj) {
   els.dialogTitle.textContent = `${proj.icon || '📦'} ${proj.name}`;
 
@@ -79,6 +108,48 @@ function openProjectModal(proj) {
 
   els.dialogDesc.textContent = proj.description || proj.summary;
   els.dialogUsage.textContent = proj.usage || '請參閱專案連結取得使用說明。';
+
+  const prompts = Array.isArray(proj.starterPrompts) ? proj.starterPrompts : [];
+  els.dialogPrompts.innerHTML = '';
+  els.dialogPromptsSection.hidden = prompts.length === 0;
+  for (const item of prompts) {
+    const card = document.createElement('div');
+    card.className = 'prompt-card';
+
+    const head = document.createElement('div');
+    head.className = 'prompt-card-head';
+
+    const title = document.createElement('h3');
+    title.className = 'prompt-title';
+    title.textContent = item.title || '啟動提示詞';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'pixel-btn prompt-copy-btn';
+    copyBtn.textContent = '📋 複製提示詞';
+    let copyTimer = null;
+    copyBtn.addEventListener('click', async () => {
+      const ok = await copyText(item.prompt || '');
+      if (copyTimer) clearTimeout(copyTimer);
+      copyBtn.textContent = ok ? '✓ 已複製' : '複製失敗';
+      copyBtn.classList.toggle('is-copied', ok);
+      copyTimer = setTimeout(() => {
+        copyBtn.textContent = '📋 複製提示詞';
+        copyBtn.classList.remove('is-copied');
+      }, 1800);
+    });
+
+    head.appendChild(title);
+    head.appendChild(copyBtn);
+
+    const pre = document.createElement('pre');
+    pre.className = 'prompt-code';
+    pre.textContent = item.prompt || '';
+
+    card.appendChild(head);
+    card.appendChild(pre);
+    els.dialogPrompts.appendChild(card);
+  }
 
   els.dialogLinks.innerHTML = '';
   const hasLive = Boolean(proj.liveUrl);
@@ -317,7 +388,8 @@ function renderListView() {
     if (!cat) continue;
     const items = (state.projectsByCat.get(stop.id) || []).filter(p => {
       if (!q) return true;
-      const hay = `${p.name} ${p.summary} ${p.description} ${(p.deployTags || []).join(' ')} ${cat.name}`.toLowerCase();
+      const promptHay = (p.starterPrompts || []).map(sp => `${sp.title} ${sp.prompt}`).join(' ');
+      const hay = `${p.name} ${p.summary} ${p.description} ${p.usage} ${promptHay} ${(p.deployTags || []).join(' ')} ${cat.name}`.toLowerCase();
       return hay.includes(q);
     });
     if (items.length === 0) continue;
@@ -383,6 +455,10 @@ async function init() {
 
   state.categories = await catRes.json();
   state.projects = await projRes.json();
+
+  if (els.listSub) {
+    els.listSub.textContent = `收錄 ${state.categories.length} 大主題遺跡區、共 ${state.projects.length} 項公開教學、研究與行政工具。`;
+  }
 
   for (const cat of state.categories) {
     state.catById.set(cat.id, cat);
